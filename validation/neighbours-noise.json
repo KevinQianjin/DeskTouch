@@ -1,0 +1,8671 @@
+{
+  "synthetic": true,
+  "observation": "xyz",
+  "audio": true,
+  "sound": "noise",
+  "decoder": false,
+  "practiceBias": 0.31,
+  "names": [
+    "v210",
+    "v400",
+    "defaultPractice"
+  ],
+  "angles": [
+    {
+      "cx": -4,
+      "cy": -14,
+      "cz": 20,
+      "rate": 30
+    },
+    {
+      "cx": 10,
+      "cy": -12,
+      "cz": 16,
+      "rate": 24
+    },
+    {
+      "cx": 4,
+      "cy": -10,
+      "cz": 17,
+      "rate": 19
+    }
+  ],
+  "overall": [
+    {
+      "variant": "usual",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 0,
+          "near": 0,
+          "missed": 456,
+          "extra": 0,
+          "top3": 84,
+          "cer": 84.44,
+          "timed": {
+            "n": 540,
+            "matched": 71,
+            "right": 70,
+            "sameFinger": 70,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 469,
+            "extra": 13
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 1,
+          "missed": 101,
+          "extra": 1,
+          "top3": 438,
+          "cer": 19.07,
+          "timed": {
+            "n": 540,
+            "matched": 439,
+            "right": 438,
+            "sameFinger": 438,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 101,
+            "extra": 1
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 1,
+          "missed": 12,
+          "extra": 1,
+          "top3": 527,
+          "cer": 2.59,
+          "timed": {
+            "n": 540,
+            "matched": 528,
+            "right": 527,
+            "sameFinger": 527,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 12,
+            "extra": 1
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 90,
+            "extra": 0,
+            "top3": 18,
+            "cer": 83.33,
+            "timed": {
+              "n": 108,
+              "matched": 17,
+              "right": 17,
+              "sameFinger": 17,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 91,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 26,
+            "extra": 0,
+            "top3": 82,
+            "cer": 24.07,
+            "timed": {
+              "n": 108,
+              "matched": 82,
+              "right": 82,
+              "sameFinger": 82,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 26,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 89,
+            "extra": 0,
+            "top3": 19,
+            "cer": 82.41,
+            "timed": {
+              "n": 108,
+              "matched": 19,
+              "right": 19,
+              "sameFinger": 19,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 89,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 20,
+            "extra": 0,
+            "top3": 88,
+            "cer": 18.52,
+            "timed": {
+              "n": 108,
+              "matched": 88,
+              "right": 88,
+              "sameFinger": 88,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 20,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0,
+            "top3": 106,
+            "cer": 1.85,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 106,
+              "sameFinger": 106,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 2,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 87,
+            "extra": 0,
+            "top3": 21,
+            "cer": 80.56,
+            "timed": {
+              "n": 108,
+              "matched": 13,
+              "right": 12,
+              "sameFinger": 12,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 95,
+              "extra": 8
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 10,
+            "extra": 1,
+            "top3": 97,
+            "cer": 11.11,
+            "timed": {
+              "n": 108,
+              "matched": 98,
+              "right": 97,
+              "sameFinger": 97,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 10,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 1,
+            "extra": 1,
+            "top3": 106,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 107,
+              "right": 106,
+              "sameFinger": 106,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 1,
+              "extra": 1
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 97,
+            "extra": 0,
+            "top3": 11,
+            "cer": 89.81,
+            "timed": {
+              "n": 108,
+              "matched": 9,
+              "right": 9,
+              "sameFinger": 9,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 99,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 19,
+            "extra": 0,
+            "top3": 89,
+            "cer": 17.59,
+            "timed": {
+              "n": 108,
+              "matched": 89,
+              "right": 89,
+              "sameFinger": 89,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 19,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 93,
+            "extra": 0,
+            "top3": 15,
+            "cer": 86.11,
+            "timed": {
+              "n": 108,
+              "matched": 13,
+              "right": 13,
+              "sameFinger": 13,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 95,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 26,
+            "extra": 0,
+            "top3": 82,
+            "cer": 24.07,
+            "timed": {
+              "n": 108,
+              "matched": 82,
+              "right": 82,
+              "sameFinger": 82,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 26,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "offsetPlus",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 17,
+          "near": 9,
+          "missed": 461,
+          "extra": 0,
+          "top3": 71,
+          "cer": 88.52,
+          "timed": {
+            "n": 540,
+            "matched": 64,
+            "right": 41,
+            "sameFinger": 63,
+            "substitutions": 23,
+            "otherFinger": 1,
+            "missed": 476,
+            "extra": 15
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 86,
+          "near": 41,
+          "missed": 167,
+          "extra": 0,
+          "top3": 326,
+          "cer": 46.85,
+          "timed": {
+            "n": 540,
+            "matched": 372,
+            "right": 247,
+            "sameFinger": 371,
+            "substitutions": 125,
+            "otherFinger": 1,
+            "missed": 168,
+            "extra": 1
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 2,
+          "near": 2,
+          "missed": 36,
+          "extra": 1,
+          "top3": 503,
+          "cer": 7.22,
+          "timed": {
+            "n": 540,
+            "matched": 504,
+            "right": 502,
+            "sameFinger": 503,
+            "substitutions": 2,
+            "otherFinger": 1,
+            "missed": 36,
+            "extra": 1
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 5,
+            "near": 1,
+            "missed": 87,
+            "extra": 0,
+            "top3": 17,
+            "cer": 85.19,
+            "timed": {
+              "n": 108,
+              "matched": 19,
+              "right": 12,
+              "sameFinger": 19,
+              "substitutions": 7,
+              "otherFinger": 0,
+              "missed": 89,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 21,
+            "near": 11,
+            "missed": 30,
+            "extra": 0,
+            "top3": 67,
+            "cer": 47.22,
+            "timed": {
+              "n": 108,
+              "matched": 78,
+              "right": 44,
+              "sameFinger": 78,
+              "substitutions": 34,
+              "otherFinger": 0,
+              "missed": 30,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 6,
+            "extra": 0,
+            "top3": 102,
+            "cer": 5.56,
+            "timed": {
+              "n": 108,
+              "matched": 102,
+              "right": 102,
+              "sameFinger": 102,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 6,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 2,
+            "near": 1,
+            "missed": 92,
+            "extra": 0,
+            "top3": 15,
+            "cer": 87.04,
+            "timed": {
+              "n": 108,
+              "matched": 15,
+              "right": 11,
+              "sameFinger": 15,
+              "substitutions": 4,
+              "otherFinger": 0,
+              "missed": 93,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 12,
+            "near": 4,
+            "missed": 40,
+            "extra": 0,
+            "top3": 60,
+            "cer": 48.15,
+            "timed": {
+              "n": 108,
+              "matched": 68,
+              "right": 45,
+              "sameFinger": 68,
+              "substitutions": 23,
+              "otherFinger": 0,
+              "missed": 40,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 5,
+            "extra": 0,
+            "top3": 103,
+            "cer": 4.63,
+            "timed": {
+              "n": 108,
+              "matched": 103,
+              "right": 103,
+              "sameFinger": 103,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 5,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 6,
+            "near": 4,
+            "missed": 88,
+            "extra": 0,
+            "top3": 18,
+            "cer": 87.04,
+            "timed": {
+              "n": 108,
+              "matched": 11,
+              "right": 7,
+              "sameFinger": 10,
+              "substitutions": 4,
+              "otherFinger": 1,
+              "missed": 97,
+              "extra": 9
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 16,
+            "near": 9,
+            "missed": 29,
+            "extra": 0,
+            "top3": 72,
+            "cer": 41.67,
+            "timed": {
+              "n": 108,
+              "matched": 78,
+              "right": 61,
+              "sameFinger": 77,
+              "substitutions": 17,
+              "otherFinger": 1,
+              "missed": 30,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 2,
+            "extra": 1,
+            "top3": 105,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 2,
+              "extra": 1
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 96,
+            "extra": 0,
+            "top3": 11,
+            "cer": 89.81,
+            "timed": {
+              "n": 108,
+              "matched": 10,
+              "right": 5,
+              "sameFinger": 10,
+              "substitutions": 5,
+              "otherFinger": 0,
+              "missed": 98,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 7,
+            "near": 3,
+            "missed": 35,
+            "extra": 0,
+            "top3": 69,
+            "cer": 38.89,
+            "timed": {
+              "n": 108,
+              "matched": 73,
+              "right": 52,
+              "sameFinger": 73,
+              "substitutions": 21,
+              "otherFinger": 0,
+              "missed": 35,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 6,
+            "extra": 0,
+            "top3": 102,
+            "cer": 6.48,
+            "timed": {
+              "n": 108,
+              "matched": 102,
+              "right": 101,
+              "sameFinger": 102,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 6,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 3,
+            "near": 3,
+            "missed": 98,
+            "extra": 0,
+            "top3": 10,
+            "cer": 93.52,
+            "timed": {
+              "n": 108,
+              "matched": 9,
+              "right": 6,
+              "sameFinger": 9,
+              "substitutions": 3,
+              "otherFinger": 0,
+              "missed": 99,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 30,
+            "near": 14,
+            "missed": 33,
+            "extra": 0,
+            "top3": 58,
+            "cer": 58.33,
+            "timed": {
+              "n": 108,
+              "matched": 75,
+              "right": 45,
+              "sameFinger": 75,
+              "substitutions": 30,
+              "otherFinger": 0,
+              "missed": 33,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 17,
+            "extra": 0,
+            "top3": 91,
+            "cer": 15.74,
+            "timed": {
+              "n": 108,
+              "matched": 91,
+              "right": 91,
+              "sameFinger": 91,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 17,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "offsetMinus",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 0,
+          "near": 0,
+          "missed": 435,
+          "extra": 0,
+          "top3": 105,
+          "cer": 80.56,
+          "timed": {
+            "n": 540,
+            "matched": 90,
+            "right": 89,
+            "sameFinger": 89,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 450,
+            "extra": 15
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 1,
+          "missed": 14,
+          "extra": 1,
+          "top3": 526,
+          "cer": 2.96,
+          "timed": {
+            "n": 540,
+            "matched": 526,
+            "right": 525,
+            "sameFinger": 525,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 14,
+            "extra": 1
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 2,
+          "near": 2,
+          "missed": 14,
+          "extra": 1,
+          "top3": 526,
+          "cer": 3.15,
+          "timed": {
+            "n": 540,
+            "matched": 526,
+            "right": 524,
+            "sameFinger": 525,
+            "substitutions": 2,
+            "otherFinger": 1,
+            "missed": 14,
+            "extra": 1
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 84,
+            "extra": 0,
+            "top3": 24,
+            "cer": 77.78,
+            "timed": {
+              "n": 108,
+              "matched": 22,
+              "right": 22,
+              "sameFinger": 22,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 86,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 4,
+            "extra": 0,
+            "top3": 104,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 104,
+              "right": 104,
+              "sameFinger": 104,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 4,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 85,
+            "extra": 0,
+            "top3": 23,
+            "cer": 78.7,
+            "timed": {
+              "n": 108,
+              "matched": 22,
+              "right": 22,
+              "sameFinger": 22,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 86,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0,
+            "top3": 106,
+            "cer": 1.85,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 106,
+              "sameFinger": 106,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 2,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0,
+            "top3": 106,
+            "cer": 1.85,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 106,
+              "sameFinger": 106,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 2,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 83,
+            "extra": 0,
+            "top3": 25,
+            "cer": 76.85,
+            "timed": {
+              "n": 108,
+              "matched": 16,
+              "right": 15,
+              "sameFinger": 15,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 92,
+              "extra": 9
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 2,
+            "extra": 1,
+            "top3": 106,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 2,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 2,
+            "extra": 1,
+            "top3": 106,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 106,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 2,
+              "extra": 1
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 93,
+            "extra": 0,
+            "top3": 15,
+            "cer": 86.11,
+            "timed": {
+              "n": 108,
+              "matched": 14,
+              "right": 14,
+              "sameFinger": 14,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 94,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 104,
+              "sameFinger": 105,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 90,
+            "extra": 0,
+            "top3": 18,
+            "cer": 83.33,
+            "timed": {
+              "n": 108,
+              "matched": 16,
+              "right": 16,
+              "sameFinger": 16,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 92,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 4,
+            "extra": 0,
+            "top3": 104,
+            "cer": 3.7,
+            "timed": {
+              "n": 108,
+              "matched": 104,
+              "right": 104,
+              "sameFinger": 104,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 4,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 3,
+            "extra": 0,
+            "top3": 105,
+            "cer": 2.78,
+            "timed": {
+              "n": 108,
+              "matched": 105,
+              "right": 105,
+              "sameFinger": 105,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 3,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "briefLoss",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 0,
+          "near": 0,
+          "missed": 474,
+          "extra": 0,
+          "top3": 66,
+          "cer": 87.78,
+          "timed": {
+            "n": 540,
+            "matched": 56,
+            "right": 55,
+            "sameFinger": 55,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 484,
+            "extra": 10
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 1,
+          "missed": 161,
+          "extra": 0,
+          "top3": 378,
+          "cer": 30,
+          "timed": {
+            "n": 540,
+            "matched": 379,
+            "right": 378,
+            "sameFinger": 378,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 161,
+            "extra": 0
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 1,
+          "missed": 85,
+          "extra": 0,
+          "top3": 454,
+          "cer": 15.93,
+          "timed": {
+            "n": 540,
+            "matched": 455,
+            "right": 454,
+            "sameFinger": 454,
+            "substitutions": 1,
+            "otherFinger": 1,
+            "missed": 85,
+            "extra": 0
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 95,
+            "extra": 0,
+            "top3": 13,
+            "cer": 87.96,
+            "timed": {
+              "n": 108,
+              "matched": 12,
+              "right": 12,
+              "sameFinger": 12,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 96,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 41,
+            "extra": 0,
+            "top3": 67,
+            "cer": 37.96,
+            "timed": {
+              "n": 108,
+              "matched": 67,
+              "right": 67,
+              "sameFinger": 67,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 41,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 18,
+            "extra": 0,
+            "top3": 90,
+            "cer": 16.67,
+            "timed": {
+              "n": 108,
+              "matched": 90,
+              "right": 90,
+              "sameFinger": 90,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 18,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 94,
+            "extra": 0,
+            "top3": 14,
+            "cer": 87.04,
+            "timed": {
+              "n": 108,
+              "matched": 14,
+              "right": 14,
+              "sameFinger": 14,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 94,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 29,
+            "extra": 0,
+            "top3": 79,
+            "cer": 26.85,
+            "timed": {
+              "n": 108,
+              "matched": 79,
+              "right": 79,
+              "sameFinger": 79,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 29,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 18,
+            "extra": 0,
+            "top3": 90,
+            "cer": 16.67,
+            "timed": {
+              "n": 108,
+              "matched": 90,
+              "right": 90,
+              "sameFinger": 90,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 18,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 89,
+            "extra": 0,
+            "top3": 19,
+            "cer": 82.41,
+            "timed": {
+              "n": 108,
+              "matched": 13,
+              "right": 12,
+              "sameFinger": 12,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 95,
+              "extra": 6
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 21,
+            "extra": 0,
+            "top3": 86,
+            "cer": 20.37,
+            "timed": {
+              "n": 108,
+              "matched": 87,
+              "right": 86,
+              "sameFinger": 86,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 21,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 14,
+            "extra": 0,
+            "top3": 93,
+            "cer": 13.89,
+            "timed": {
+              "n": 108,
+              "matched": 94,
+              "right": 93,
+              "sameFinger": 93,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 14,
+              "extra": 0
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 100,
+            "extra": 0,
+            "top3": 8,
+            "cer": 92.59,
+            "timed": {
+              "n": 108,
+              "matched": 6,
+              "right": 6,
+              "sameFinger": 6,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 102,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 29,
+            "extra": 0,
+            "top3": 79,
+            "cer": 26.85,
+            "timed": {
+              "n": 108,
+              "matched": 79,
+              "right": 79,
+              "sameFinger": 79,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 29,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 16,
+            "extra": 0,
+            "top3": 92,
+            "cer": 14.81,
+            "timed": {
+              "n": 108,
+              "matched": 92,
+              "right": 92,
+              "sameFinger": 92,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 16,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 96,
+            "extra": 0,
+            "top3": 12,
+            "cer": 88.89,
+            "timed": {
+              "n": 108,
+              "matched": 11,
+              "right": 11,
+              "sameFinger": 11,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 97,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 41,
+            "extra": 0,
+            "top3": 67,
+            "cer": 37.96,
+            "timed": {
+              "n": 108,
+              "matched": 67,
+              "right": 67,
+              "sameFinger": 67,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 41,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 19,
+            "extra": 0,
+            "top3": 89,
+            "cer": 17.59,
+            "timed": {
+              "n": 108,
+              "matched": 89,
+              "right": 89,
+              "sameFinger": 89,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 19,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "heldFrames",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 0,
+          "missed": 457,
+          "extra": 0,
+          "top3": 82,
+          "cer": 84.81,
+          "timed": {
+            "n": 540,
+            "matched": 70,
+            "right": 68,
+            "sameFinger": 68,
+            "substitutions": 2,
+            "otherFinger": 2,
+            "missed": 470,
+            "extra": 13
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 2,
+          "near": 1,
+          "missed": 118,
+          "extra": 1,
+          "top3": 420,
+          "cer": 22.41,
+          "timed": {
+            "n": 540,
+            "matched": 419,
+            "right": 417,
+            "sameFinger": 417,
+            "substitutions": 2,
+            "otherFinger": 2,
+            "missed": 121,
+            "extra": 4
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 3,
+          "near": 2,
+          "missed": 35,
+          "extra": 1,
+          "top3": 503,
+          "cer": 7.22,
+          "timed": {
+            "n": 540,
+            "matched": 502,
+            "right": 499,
+            "sameFinger": 500,
+            "substitutions": 3,
+            "otherFinger": 2,
+            "missed": 38,
+            "extra": 4
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 91,
+            "extra": 0,
+            "top3": 17,
+            "cer": 84.26,
+            "timed": {
+              "n": 108,
+              "matched": 16,
+              "right": 16,
+              "sameFinger": 16,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 92,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 30,
+            "extra": 0,
+            "top3": 78,
+            "cer": 27.78,
+            "timed": {
+              "n": 108,
+              "matched": 78,
+              "right": 78,
+              "sameFinger": 78,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 30,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 7,
+            "extra": 0,
+            "top3": 101,
+            "cer": 7.41,
+            "timed": {
+              "n": 108,
+              "matched": 101,
+              "right": 100,
+              "sameFinger": 101,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 7,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 89,
+            "extra": 0,
+            "top3": 19,
+            "cer": 82.41,
+            "timed": {
+              "n": 108,
+              "matched": 19,
+              "right": 19,
+              "sameFinger": 19,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 89,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 21,
+            "extra": 0,
+            "top3": 87,
+            "cer": 19.44,
+            "timed": {
+              "n": 108,
+              "matched": 87,
+              "right": 87,
+              "sameFinger": 87,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 21,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 8,
+            "extra": 0,
+            "top3": 100,
+            "cer": 7.41,
+            "timed": {
+              "n": 108,
+              "matched": 100,
+              "right": 100,
+              "sameFinger": 100,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 8,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 87,
+            "extra": 0,
+            "top3": 21,
+            "cer": 80.56,
+            "timed": {
+              "n": 108,
+              "matched": 13,
+              "right": 12,
+              "sameFinger": 12,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 95,
+              "extra": 8
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 11,
+            "extra": 1,
+            "top3": 96,
+            "cer": 12.04,
+            "timed": {
+              "n": 108,
+              "matched": 94,
+              "right": 93,
+              "sameFinger": 93,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 14,
+              "extra": 4
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 1,
+            "missed": 3,
+            "extra": 1,
+            "top3": 104,
+            "cer": 4.63,
+            "timed": {
+              "n": 108,
+              "matched": 102,
+              "right": 101,
+              "sameFinger": 101,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 6,
+              "extra": 4
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 98,
+            "extra": 0,
+            "top3": 10,
+            "cer": 90.74,
+            "timed": {
+              "n": 108,
+              "matched": 8,
+              "right": 8,
+              "sameFinger": 8,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 100,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 23,
+            "extra": 0,
+            "top3": 85,
+            "cer": 21.3,
+            "timed": {
+              "n": 108,
+              "matched": 85,
+              "right": 85,
+              "sameFinger": 85,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 23,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 6,
+            "extra": 0,
+            "top3": 102,
+            "cer": 5.56,
+            "timed": {
+              "n": 108,
+              "matched": 102,
+              "right": 102,
+              "sameFinger": 102,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 6,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 92,
+            "extra": 0,
+            "top3": 15,
+            "cer": 86.11,
+            "timed": {
+              "n": 108,
+              "matched": 14,
+              "right": 13,
+              "sameFinger": 13,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 94,
+              "extra": 2
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 33,
+            "extra": 0,
+            "top3": 74,
+            "cer": 31.48,
+            "timed": {
+              "n": 108,
+              "matched": 75,
+              "right": 74,
+              "sameFinger": 74,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 33,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 11,
+            "extra": 0,
+            "top3": 96,
+            "cer": 11.11,
+            "timed": {
+              "n": 108,
+              "matched": 97,
+              "right": 96,
+              "sameFinger": 96,
+              "substitutions": 1,
+              "otherFinger": 1,
+              "missed": 11,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "variant": "fast",
+      "rows": [
+        {
+          "n": 540,
+          "wrong": 0,
+          "near": 0,
+          "missed": 488,
+          "extra": 0,
+          "top3": 52,
+          "cer": 90.37,
+          "timed": {
+            "n": 540,
+            "matched": 51,
+            "right": 50,
+            "sameFinger": 51,
+            "substitutions": 1,
+            "otherFinger": 0,
+            "missed": 489,
+            "extra": 1
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 0,
+          "missed": 274,
+          "extra": 0,
+          "top3": 265,
+          "cer": 50.93,
+          "timed": {
+            "n": 540,
+            "matched": 265,
+            "right": 263,
+            "sameFinger": 265,
+            "substitutions": 2,
+            "otherFinger": 0,
+            "missed": 275,
+            "extra": 1
+          }
+        },
+        {
+          "n": 540,
+          "wrong": 1,
+          "near": 0,
+          "missed": 210,
+          "extra": 0,
+          "top3": 329,
+          "cer": 39.07,
+          "timed": {
+            "n": 540,
+            "matched": 329,
+            "right": 325,
+            "sameFinger": 329,
+            "substitutions": 4,
+            "otherFinger": 0,
+            "missed": 211,
+            "extra": 1
+          }
+        }
+      ],
+      "groups": {
+        "fg": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 103,
+            "extra": 0,
+            "top3": 5,
+            "cer": 95.37,
+            "timed": {
+              "n": 108,
+              "matched": 5,
+              "right": 5,
+              "sameFinger": 5,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 103,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 66,
+            "extra": 0,
+            "top3": 42,
+            "cer": 61.11,
+            "timed": {
+              "n": 108,
+              "matched": 42,
+              "right": 42,
+              "sameFinger": 42,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 66,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 52,
+            "extra": 0,
+            "top3": 56,
+            "cer": 48.15,
+            "timed": {
+              "n": 108,
+              "matched": 56,
+              "right": 55,
+              "sameFinger": 56,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 52,
+              "extra": 0
+            }
+          }
+        ],
+        "hj": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 95,
+            "extra": 0,
+            "top3": 13,
+            "cer": 87.96,
+            "timed": {
+              "n": 108,
+              "matched": 12,
+              "right": 12,
+              "sameFinger": 12,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 96,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 59,
+            "extra": 0,
+            "top3": 49,
+            "cer": 54.63,
+            "timed": {
+              "n": 108,
+              "matched": 49,
+              "right": 48,
+              "sameFinger": 49,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 59,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 42,
+            "extra": 0,
+            "top3": 66,
+            "cer": 38.89,
+            "timed": {
+              "n": 108,
+              "matched": 66,
+              "right": 65,
+              "sameFinger": 66,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 42,
+              "extra": 0
+            }
+          }
+        ],
+        "jk": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 94,
+            "extra": 0,
+            "top3": 14,
+            "cer": 87.04,
+            "timed": {
+              "n": 108,
+              "matched": 14,
+              "right": 14,
+              "sameFinger": 14,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 94,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 29,
+            "extra": 0,
+            "top3": 78,
+            "cer": 27.78,
+            "timed": {
+              "n": 108,
+              "matched": 78,
+              "right": 78,
+              "sameFinger": 78,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 30,
+              "extra": 1
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 1,
+            "near": 0,
+            "missed": 24,
+            "extra": 0,
+            "top3": 83,
+            "cer": 23.15,
+            "timed": {
+              "n": 108,
+              "matched": 83,
+              "right": 83,
+              "sameFinger": 83,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 25,
+              "extra": 1
+            }
+          }
+        ],
+        "mn": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 99,
+            "extra": 0,
+            "top3": 9,
+            "cer": 91.67,
+            "timed": {
+              "n": 108,
+              "matched": 9,
+              "right": 9,
+              "sameFinger": 9,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 99,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 64,
+            "extra": 0,
+            "top3": 44,
+            "cer": 59.26,
+            "timed": {
+              "n": 108,
+              "matched": 44,
+              "right": 43,
+              "sameFinger": 44,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 64,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 52,
+            "extra": 0,
+            "top3": 56,
+            "cer": 48.15,
+            "timed": {
+              "n": 108,
+              "matched": 56,
+              "right": 55,
+              "sameFinger": 56,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 52,
+              "extra": 0
+            }
+          }
+        ],
+        "rfv": [
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 97,
+            "extra": 0,
+            "top3": 11,
+            "cer": 89.81,
+            "timed": {
+              "n": 108,
+              "matched": 11,
+              "right": 10,
+              "sameFinger": 11,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 97,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 56,
+            "extra": 0,
+            "top3": 52,
+            "cer": 51.85,
+            "timed": {
+              "n": 108,
+              "matched": 52,
+              "right": 52,
+              "sameFinger": 52,
+              "substitutions": 0,
+              "otherFinger": 0,
+              "missed": 56,
+              "extra": 0
+            }
+          },
+          {
+            "n": 108,
+            "wrong": 0,
+            "near": 0,
+            "missed": 40,
+            "extra": 0,
+            "top3": 68,
+            "cer": 37.04,
+            "timed": {
+              "n": 108,
+              "matched": 68,
+              "right": 67,
+              "sameFinger": 68,
+              "substitutions": 1,
+              "otherFinger": 0,
+              "missed": 40,
+              "extra": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "details": [
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1588307,
+      "frames": 272,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 11,
+          "extra": 0,
+          "top3": 25,
+          "cer": 30.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 25,
+          "right": 25,
+          "sameFinger": 25,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 11,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1588307,
+      "frames": 272,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 4,
+          "near": 1,
+          "missed": 28,
+          "extra": 0,
+          "top3": 5,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 8,
+          "near": 5,
+          "missed": 9,
+          "extra": 0,
+          "top3": 24,
+          "cer": 47.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 3,
+          "sameFinger": 7,
+          "substitutions": 4,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 14,
+          "sameFinger": 27,
+          "substitutions": 13,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1588307,
+      "frames": 272,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 27,
+          "extra": 0,
+          "top3": 9,
+          "cer": 75
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 8,
+          "right": 8,
+          "sameFinger": 8,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 28,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1588307,
+      "frames": 272,
+      "altered": 16,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 16,
+          "extra": 0,
+          "top3": 20,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 20,
+          "right": 20,
+          "sameFinger": 20,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 16,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1588307,
+      "frames": 272,
+      "altered": 16,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 23,
+          "sameFinger": 23,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 33,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1588307,
+      "frames": 186,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 23,
+          "sameFinger": 23,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1589316,
+      "frames": 265,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1589316,
+      "frames": 265,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 2,
+          "near": 1,
+          "missed": 17,
+          "extra": 0,
+          "top3": 18,
+          "cer": 52.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 4,
+          "sameFinger": 5,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 19,
+          "right": 16,
+          "sameFinger": 19,
+          "substitutions": 3,
+          "otherFinger": 0,
+          "missed": 17,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1589316,
+      "frames": 265,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1589316,
+      "frames": 265,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1589316,
+      "frames": 265,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1589316,
+      "frames": 180,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 17,
+          "extra": 0,
+          "top3": 19,
+          "cer": 47.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 12,
+          "extra": 0,
+          "top3": 24,
+          "cer": 33.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 19,
+          "right": 19,
+          "sameFinger": 19,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 17,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 24,
+          "sameFinger": 24,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1590325,
+      "frames": 268,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 27,
+          "extra": 0,
+          "top3": 9,
+          "cer": 75
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 34,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 34,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 30,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 1,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 1,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1590325,
+      "frames": 268,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 3,
+          "near": 1,
+          "missed": 10,
+          "extra": 0,
+          "top3": 24,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 34,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 33,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 25,
+          "right": 22,
+          "sameFinger": 24,
+          "substitutions": 3,
+          "otherFinger": 1,
+          "missed": 11,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 1,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1590325,
+      "frames": 268,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 27,
+          "extra": 0,
+          "top3": 9,
+          "cer": 75
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 35,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 35,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 30,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 1,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 1,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1590325,
+      "frames": 268,
+      "altered": 16,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 5,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 5,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 30,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 5,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1590325,
+      "frames": 268,
+      "altered": 16,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 27,
+          "extra": 0,
+          "top3": 9,
+          "cer": 75
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 34,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 1,
+          "extra": 1,
+          "top3": 34,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 30,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 2,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 2,
+          "extra": 2
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1590325,
+      "frames": 183,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1591334,
+      "frames": 254,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1591334,
+      "frames": 254,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 11,
+          "extra": 0,
+          "top3": 25,
+          "cer": 33.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 2,
+          "sameFinger": 3,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 25,
+          "right": 21,
+          "sameFinger": 25,
+          "substitutions": 4,
+          "otherFinger": 0,
+          "missed": 11,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1591334,
+      "frames": 254,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 35,
+          "sameFinger": 36,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1591334,
+      "frames": 254,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1591334,
+      "frames": 254,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1591334,
+      "frames": 174,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 22,
+          "sameFinger": 23,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 27,
+          "sameFinger": 28,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1592343,
+      "frames": 270,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 23,
+          "sameFinger": 23,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1592343,
+      "frames": 270,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 2,
+          "near": 2,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 14,
+          "near": 8,
+          "missed": 9,
+          "extra": 0,
+          "top3": 21,
+          "cer": 63.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 9,
+          "extra": 0,
+          "top3": 27,
+          "cer": 25
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 3,
+          "sameFinger": 5,
+          "substitutions": 2,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 13,
+          "sameFinger": 27,
+          "substitutions": 14,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 27,
+          "sameFinger": 27,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1592343,
+      "frames": 270,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1592343,
+      "frames": 270,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 16,
+          "extra": 0,
+          "top3": 20,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 20,
+          "right": 20,
+          "sameFinger": 20,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 16,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1592343,
+      "frames": 270,
+      "altered": 15,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 20,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 20,
+          "sameFinger": 20,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 15,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 32,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 1,
+          "otherFinger": 1,
+          "missed": 4,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 0,
+      "group": "rfv",
+      "target": "rfrfvvvrvfrrffvfrvvfrfrvrrvvfffvrfvr",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1592343,
+      "frames": 184,
+      "altered": 0,
+      "samples": 136,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 16,
+          "extra": 0,
+          "top3": 20,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 20,
+          "right": 20,
+          "sameFinger": 20,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 16,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1596418,
+      "frames": 209,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1596418,
+      "frames": 209,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 7,
+          "near": 3,
+          "missed": 9,
+          "extra": 0,
+          "top3": 23,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 4,
+          "sameFinger": 6,
+          "substitutions": 2,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 16,
+          "sameFinger": 27,
+          "substitutions": 11,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1596418,
+      "frames": 209,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1596418,
+      "frames": 209,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 11,
+          "extra": 0,
+          "top3": 25,
+          "cer": 30.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 25,
+          "right": 25,
+          "sameFinger": 25,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 11,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1596418,
+      "frames": 209,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 7,
+          "extra": 0,
+          "top3": 29,
+          "cer": 19.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 29,
+          "right": 29,
+          "sameFinger": 29,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 7,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "fg",
+      "target": "ggfgfffgfggfffggfgffgggfgffgggfffgfg",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1596418,
+      "frames": 142,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 23,
+          "extra": 0,
+          "top3": 13,
+          "cer": 63.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 18,
+          "extra": 0,
+          "top3": 18,
+          "cer": 50
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 13,
+          "right": 13,
+          "sameFinger": 13,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 23,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 18,
+          "right": 18,
+          "sameFinger": 18,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 18,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1597427,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1597427,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 7,
+          "near": 3,
+          "missed": 10,
+          "extra": 0,
+          "top3": 22,
+          "cer": 47.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 1,
+          "sameFinger": 4,
+          "substitutions": 3,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 12,
+          "sameFinger": 26,
+          "substitutions": 14,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1597427,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1597427,
+      "frames": 214,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 12,
+          "extra": 0,
+          "top3": 24,
+          "cer": 33.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 24,
+          "sameFinger": 24,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1597427,
+      "frames": 214,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "hj",
+      "target": "jjhjhhhjhjjhhhjjhjhhjjjhjhhjjjhhhjhj",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1597427,
+      "frames": 146,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 23,
+          "extra": 0,
+          "top3": 13,
+          "cer": 63.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 21,
+          "cer": 41.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 13,
+          "right": 13,
+          "sameFinger": 13,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 23,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 21,
+          "sameFinger": 21,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1598436,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1598436,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 2,
+          "near": 1,
+          "missed": 29,
+          "extra": 0,
+          "top3": 6,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 9,
+          "near": 6,
+          "missed": 7,
+          "extra": 0,
+          "top3": 26,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 3,
+          "sameFinger": 4,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 29,
+          "right": 19,
+          "sameFinger": 29,
+          "substitutions": 10,
+          "otherFinger": 0,
+          "missed": 7,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1598436,
+      "frames": 214,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1598436,
+      "frames": 214,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 32,
+          "cer": 11.11
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 32,
+          "right": 32,
+          "sameFinger": 32,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 4,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1598436,
+      "frames": 214,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 29,
+          "right": 29,
+          "sameFinger": 29,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 7,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "jk",
+      "target": "kkjkjjjkjkkjjjkkjkjjkkkjkjjkkkjjjkjk",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1598436,
+      "frames": 145,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 14,
+          "extra": 0,
+          "top3": 22,
+          "cer": 38.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 22,
+          "right": 22,
+          "sameFinger": 22,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 14,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1599445,
+      "frames": 212,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 12,
+          "extra": 0,
+          "top3": 24,
+          "cer": 33.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 24,
+          "sameFinger": 24,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1599445,
+      "frames": 212,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 4,
+          "near": 2,
+          "missed": 9,
+          "extra": 0,
+          "top3": 25,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 2,
+          "sameFinger": 6,
+          "substitutions": 4,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 15,
+          "sameFinger": 27,
+          "substitutions": 12,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 33,
+          "sameFinger": 34,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1599445,
+      "frames": 212,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1599445,
+      "frames": 212,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 21,
+          "cer": 41.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 21,
+          "sameFinger": 21,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1599445,
+      "frames": 212,
+      "altered": 11,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 21,
+          "cer": 41.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 21,
+          "sameFinger": 21,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "mn",
+      "target": "nnmnmmmnmnnmmmnnmnmmnnnmnmmnnnmmmnmn",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1599445,
+      "frames": 145,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 20,
+          "extra": 0,
+          "top3": 16,
+          "cer": 55.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 21,
+          "cer": 41.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 16,
+          "right": 16,
+          "sameFinger": 16,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 20,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 21,
+          "sameFinger": 21,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1600454,
+      "frames": 218,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1600454,
+      "frames": 218,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 1,
+          "near": 1,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 10,
+          "near": 4,
+          "missed": 10,
+          "extra": 0,
+          "top3": 20,
+          "cer": 55.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 1,
+          "sameFinger": 2,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 16,
+          "sameFinger": 26,
+          "substitutions": 10,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1600454,
+      "frames": 218,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1600454,
+      "frames": 218,
+      "altered": 14,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 12,
+          "extra": 0,
+          "top3": 24,
+          "cer": 33.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 6,
+          "extra": 0,
+          "top3": 30,
+          "cer": 16.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 24,
+          "sameFinger": 24,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 30,
+          "right": 30,
+          "sameFinger": 30,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 6,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1600454,
+      "frames": 218,
+      "altered": 14,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 1,
+      "group": "rfv",
+      "target": "fvfvrrrfrvffvvrvfrrvfvfrffrrvvvrfvrf",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1600454,
+      "frames": 148,
+      "altered": 0,
+      "samples": 134,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 18,
+          "extra": 0,
+          "top3": 18,
+          "cer": 50
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 18,
+          "right": 18,
+          "sameFinger": 18,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 18,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 23,
+          "sameFinger": 23,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1604529,
+      "frames": 166,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 9,
+          "extra": 0,
+          "top3": 27,
+          "cer": 25
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 27,
+          "sameFinger": 27,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1604529,
+      "frames": 166,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 6,
+          "near": 3,
+          "missed": 12,
+          "extra": 0,
+          "top3": 20,
+          "cer": 50
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 5,
+          "sameFinger": 6,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 14,
+          "sameFinger": 24,
+          "substitutions": 10,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1604529,
+      "frames": 166,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1604529,
+      "frames": 166,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 14,
+          "extra": 0,
+          "top3": 22,
+          "cer": 38.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 22,
+          "right": 22,
+          "sameFinger": 22,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 14,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1604529,
+      "frames": 166,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 32,
+          "cer": 11.11
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 32,
+          "right": 32,
+          "sameFinger": 32,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 4,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "fg",
+      "target": "ffgfgggfgffgggffgfggfffgfggfffgggfgf",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1604529,
+      "frames": 113,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 36,
+          "extra": 0,
+          "top3": 0,
+          "cer": 100
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 0,
+          "right": 0,
+          "sameFinger": 0,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 36,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 6,
+          "sameFinger": 7,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1605538,
+      "frames": 172,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 8,
+          "right": 8,
+          "sameFinger": 8,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 28,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1605538,
+      "frames": 172,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 30,
+          "extra": 0,
+          "top3": 6,
+          "cer": 83.33
+        },
+        {
+          "n": 36,
+          "wrong": 3,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 20,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 17,
+          "sameFinger": 23,
+          "substitutions": 6,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1605538,
+      "frames": 172,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 8,
+          "right": 8,
+          "sameFinger": 8,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 28,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1605538,
+      "frames": 172,
+      "altered": 10,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 11,
+          "extra": 0,
+          "top3": 25,
+          "cer": 30.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 25,
+          "right": 25,
+          "sameFinger": 25,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 11,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1605538,
+      "frames": 172,
+      "altered": 10,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 8,
+          "right": 8,
+          "sameFinger": 8,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 28,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "hj",
+      "target": "hhjhjjjhjhhjjjhhjhjjhhhjhjjhhhjjjhjh",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1605538,
+      "frames": 117,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 19,
+          "extra": 0,
+          "top3": 17,
+          "cer": 52.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 21,
+          "cer": 41.67
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 4,
+          "sameFinger": 4,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 17,
+          "right": 16,
+          "sameFinger": 17,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 19,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 20,
+          "sameFinger": 21,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1606547,
+      "frames": 174,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 32,
+          "cer": 11.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 32,
+          "right": 32,
+          "sameFinger": 32,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 4,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1606547,
+      "frames": 174,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 3,
+          "near": 2,
+          "missed": 29,
+          "extra": 0,
+          "top3": 6,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 4,
+          "near": 2,
+          "missed": 12,
+          "extra": 0,
+          "top3": 22,
+          "cer": 44.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 4,
+          "right": 2,
+          "sameFinger": 4,
+          "substitutions": 2,
+          "otherFinger": 0,
+          "missed": 32,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 24,
+          "right": 20,
+          "sameFinger": 24,
+          "substitutions": 4,
+          "otherFinger": 0,
+          "missed": 12,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 36,
+          "right": 36,
+          "sameFinger": 36,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 0,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1606547,
+      "frames": 174,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 28,
+          "extra": 0,
+          "top3": 8,
+          "cer": 77.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 1,
+          "extra": 0,
+          "top3": 35,
+          "cer": 2.78
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 3
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1606547,
+      "frames": 174,
+      "altered": 10,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1606547,
+      "frames": 174,
+      "altered": 10,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 32,
+          "cer": 11.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 0,
+          "extra": 0,
+          "top3": 36,
+          "cer": 0
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 2
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 35,
+          "right": 35,
+          "sameFinger": 35,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 1,
+          "extra": 1
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "jk",
+      "target": "jjkjkkkjkjjkkkjjkjkkjjjkjkkjjjkkkjkj",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1606547,
+      "frames": 118,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 9,
+          "extra": 0,
+          "top3": 27,
+          "cer": 25
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 27,
+          "sameFinger": 27,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1607556,
+      "frames": 162,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 4,
+          "extra": 0,
+          "top3": 32,
+          "cer": 11.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 32,
+          "right": 32,
+          "sameFinger": 32,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 4,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1607556,
+      "frames": 162,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 2,
+          "near": 0,
+          "missed": 15,
+          "extra": 0,
+          "top3": 19,
+          "cer": 47.22
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 1,
+          "right": 1,
+          "sameFinger": 1,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 35,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 21,
+          "right": 16,
+          "sameFinger": 21,
+          "substitutions": 5,
+          "otherFinger": 0,
+          "missed": 15,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1607556,
+      "frames": 162,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1607556,
+      "frames": 162,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 9,
+          "extra": 0,
+          "top3": 27,
+          "cer": 25
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 7,
+          "extra": 0,
+          "top3": 29,
+          "cer": 19.44
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 1,
+          "right": 1,
+          "sameFinger": 1,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 35,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 27,
+          "right": 27,
+          "sameFinger": 27,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 9,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 29,
+          "right": 29,
+          "sameFinger": 29,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 7,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1607556,
+      "frames": 162,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 32,
+          "extra": 0,
+          "top3": 4,
+          "cer": 88.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 3,
+          "sameFinger": 3,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "mn",
+      "target": "mmnmnnnmnmmnnnmmnmnnmmmnmnnmmmnnnmnm",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1607556,
+      "frames": 109,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 31,
+          "extra": 0,
+          "top3": 5,
+          "cer": 86.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 5,
+          "right": 5,
+          "sameFinger": 5,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 31,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 7,
+          "right": 7,
+          "sameFinger": 7,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 29,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "usual",
+      "bias": 0.31,
+      "seed": 1608565,
+      "frames": 170,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 7,
+          "extra": 0,
+          "top3": 29,
+          "cer": 19.44
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 29,
+          "right": 29,
+          "sameFinger": 29,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 7,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "offsetPlus",
+      "bias": 0.51,
+      "seed": 1608565,
+      "frames": 170,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 34,
+          "extra": 0,
+          "top3": 2,
+          "cer": 94.44
+        },
+        {
+          "n": 36,
+          "wrong": 6,
+          "near": 2,
+          "missed": 14,
+          "extra": 0,
+          "top3": 17,
+          "cer": 55.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 2,
+          "right": 2,
+          "sameFinger": 2,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 34,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 22,
+          "right": 16,
+          "sameFinger": 22,
+          "substitutions": 6,
+          "otherFinger": 0,
+          "missed": 14,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "offsetMinus",
+      "bias": 0.11,
+      "seed": 1608565,
+      "frames": 170,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 3,
+          "extra": 0,
+          "top3": 33,
+          "cer": 8.33
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 2,
+          "extra": 0,
+          "top3": 34,
+          "cer": 5.56
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 33,
+          "right": 33,
+          "sameFinger": 33,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 3,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 34,
+          "right": 34,
+          "sameFinger": 34,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 2,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "briefLoss",
+      "bias": 0.31,
+      "seed": 1608565,
+      "frames": 170,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 13,
+          "extra": 0,
+          "top3": 23,
+          "cer": 36.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 8,
+          "extra": 0,
+          "top3": 28,
+          "cer": 22.22
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 23,
+          "right": 23,
+          "sameFinger": 23,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 13,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 28,
+          "right": 28,
+          "sameFinger": 28,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 8,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "heldFrames",
+      "bias": 0.31,
+      "seed": 1608565,
+      "frames": 170,
+      "altered": 8,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 29,
+          "extra": 0,
+          "top3": 7,
+          "cer": 80.56
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 10,
+          "extra": 0,
+          "top3": 26,
+          "cer": 27.78
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 5,
+          "extra": 0,
+          "top3": 31,
+          "cer": 13.89
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 6,
+          "right": 6,
+          "sameFinger": 6,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 30,
+          "extra": 1
+        },
+        {
+          "n": 36,
+          "matched": 26,
+          "right": 26,
+          "sameFinger": 26,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 10,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 31,
+          "right": 31,
+          "sameFinger": 31,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 5,
+          "extra": 0
+        }
+      ]
+    },
+    {
+      "angle": 2,
+      "group": "rfv",
+      "target": "vrvrfffvfrvvrrfrvffrvrvfvvffrrrfvrfv",
+      "variant": "fast",
+      "bias": 0.31,
+      "seed": 1608565,
+      "frames": 117,
+      "altered": 0,
+      "samples": 141,
+      "rows": [
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 33,
+          "extra": 0,
+          "top3": 3,
+          "cer": 91.67
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 22,
+          "extra": 0,
+          "top3": 14,
+          "cer": 61.11
+        },
+        {
+          "n": 36,
+          "wrong": 0,
+          "near": 0,
+          "missed": 17,
+          "extra": 0,
+          "top3": 19,
+          "cer": 47.22
+        }
+      ],
+      "timing": [
+        {
+          "n": 36,
+          "matched": 3,
+          "right": 2,
+          "sameFinger": 3,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 33,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 14,
+          "right": 14,
+          "sameFinger": 14,
+          "substitutions": 0,
+          "otherFinger": 0,
+          "missed": 22,
+          "extra": 0
+        },
+        {
+          "n": 36,
+          "matched": 19,
+          "right": 18,
+          "sameFinger": 19,
+          "substitutions": 1,
+          "otherFinger": 0,
+          "missed": 17,
+          "extra": 0
+        }
+      ]
+    }
+  ]
+}

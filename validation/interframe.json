@@ -1,0 +1,138 @@
+{
+  "synthetic": true,
+  "sensorHz": 30,
+  "anchorHz": 10,
+  "framesPerTrial": 18,
+  "width": 640,
+  "height": 360,
+  "positive": [
+    {
+      "cx": 5,
+      "test": "dip",
+      "trials": 32,
+      "events": 32,
+      "without": 0,
+      "right": 32,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "dip",
+      "trials": 32,
+      "events": 32,
+      "without": 0,
+      "right": 32,
+      "held": 0
+    }
+  ],
+  "negative": [
+    {
+      "cx": 5,
+      "test": "stationary",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 5,
+      "test": "up",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 5,
+      "test": "slide",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 5,
+      "test": "flicker",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 5,
+      "test": "pair",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 5,
+      "test": "gap",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "stationary",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "up",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "slide",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "flicker",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "pair",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    },
+    {
+      "cx": 10,
+      "test": "gap",
+      "trials": 32,
+      "events": 0,
+      "without": 0,
+      "right": 0,
+      "held": 0
+    }
+  ]
+}

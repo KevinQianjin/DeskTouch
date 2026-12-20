@@ -1,0 +1,662 @@
+/* DeskTouch 0.8.5. Width-normalised coordinates, monotonic milliseconds.
+   No contact/hover states. A stroke is attributed to one finger at one time. */
+(function(root,make){
+  const keyboard=make();
+  if(typeof module!=='undefined'&&module.exports)module.exports=keyboard;
+  else root.DeskKeys085=keyboard;
+})(globalThis,function(){
+  'use strict';
+  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
+  const med=xs=>{if(!xs.length)return 0;const a=xs.slice().sort((x,y)=>x-y);return (a[(a.length-1)>>1]+a[a.length>>1])/2;};
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const average=(p,ids,k)=>ids.reduce((a,i)=>a+p[i][k],0)/ids.length;
+  const tips=[4,8,12,16,20],bases=[0,5,9,13,17];
+  const fingerName=i=>(i<5?'左手':'右手')+['拇指','食指','中指','无名指','小指'][i%5];
+  const homes=['Space','f','d','s','a','Space','j','k','l',';'];
+  const shifted=Object.fromEntries([...'~!@#$%^&*()_+{}|:"<>?'].map((v,i)=>[Array.from('\x601234567890-=[]\\;\',./')[i],v]));
+  const rows=[],keys=[],byId={};
+  function row(tokens,owners){
+    let cursor=0;const y=rows.length-2;
+    const list=tokens.map((token,i)=>{
+      const [id,w=1]=Array.isArray(token)?token:[token];
+      const finger=Number(owners[i]),hand=finger>=5?1:0;
+      const key={id,w,finger,hand,x:cursor+w/2,y};cursor+=w;
+      keys.push(key);byId[id]=key;
+      return key;
+    });
+    rows.push(list);
+  }
+  row([...'\x601234567890-=', ['Backspace',2]],'44321166789999');
+  row([['Tab',1.5],...'qwertyuiop[]',['\\',1.5]],'44321166789999');
+  row([['Caps',1.75],..."asdfghjkl;'",['Enter',2.25]],'4432116678999');
+  row([['Shift',2.25],...'zxcvbnm,./',['ShiftR',2.75]],'443211667899');
+  row([['Undo',1.5],['Left',1.25],['Right',1.25],['Space',7],['Delete',1.5],['Esc',1.25],['Redo',1.25]],'4320789');
+  const labels={Shift:'Shift',ShiftR:'Shift',Backspace:'退格',Caps:'Caps',Enter:'回车',Tab:'Tab',Space:'空格',Left:'←',Right:'→',Delete:'删除',Undo:'撤销',Redo:'重做',Esc:'Esc'};
+  const label=id=>labels[id]||id?.toUpperCase()||'';
+  const senseDefaults={pitch:100,paper:true,mode:0,guard:8,sensitivity:0,lag:0,smart:true,mirror:false,rotate:false};
+  const printable=(id,shift,caps)=>id==='Space'?' ':id==='Tab'?'\t':id==='Enter'?'\n':
+    id.length!==1?'':/[a-z]/.test(id)?(shift!==caps?id.toUpperCase():id):shift?(shifted[id]||id):id;
+  // All observations use units of the image width, including the vertical axis.
+  function observe(raw,aspect){
+    const slots=[null,null];
+    if(!Number.isFinite(aspect)||aspect<=0)return slots;
+    for(const h of raw){
+      if(h?.points?.length!==21||!h.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)))continue;
+      const p=h.points.map(q=>({x:q.x,y:q.y/aspect,z:Number.isFinite(q.z)?q.z:0}));
+      const span=dist(p[5],p[17]);
+      if(span<.032||span>.66)continue;
+      const n=p[5].x>p[17].x?0:1;
+      const facing=med([5,9,13,17].map(i=>p[0].y-p[i].y))/span;
+      const dir=n?1:-1;
+      const roll=Math.atan2(dir*(p[17].y-p[5].y),dir*(p[17].x-p[5].x));
+      const center={x:average(p,bases,'x'),y:average(p,bases,'y')};
+      const inside=i=>p[i].x>.002&&p[i].x<.998&&p[i].y>.002&&p[i].y*aspect<.998;
+      const visible=tips.map((id,i)=>[0,id-2,id-1,id].every(inside)&&!h.clipped?.[i]);
+      const active=visible.filter(Boolean).length;
+      const score=active+(h.score||0);
+      if(slots[n]&&slots[n].score>=score)continue;
+      slots[n]={n,p,center,span,roll,facing,score,visible,active,energy:h.energy||[]};
+    }
+    return slots;
+  }
+  // One least-squares similarity transform for ASDF and JKL; together.
+  // Neither a finger's neutral bias nor a learned correction can warp a key.
+  const homeX=6.75;
+  const midpoint=(list,fn)=>({x:med(list.map(v=>fn(v).x)),y:med(list.map(v=>fn(v).y))});
+  function place(buffer,settings){
+    const neutral=[],palms=[];
+    for(let n=0;n<2;n++){
+      const hands=buffer.map(frame=>frame[n]);
+      palms.push({center:midpoint(hands,h=>h.center),span:med(hands.map(h=>h.span)),roll:med(hands.map(h=>h.roll))});
+      for(const id of tips)neutral.push(midpoint(hands,h=>h.p[id]));
+    }
+    const ids=[1,2,3,4,6,7,8,9];
+    const x=average(neutral,ids,'x'),y=average(neutral,ids,'y');
+    let u=0,v=0,den=0;
+    for(const i of ids){
+      const dx=byId[homes[i]].x-homeX;
+      u+=(neutral[i].x-x)*dx;v+=(neutral[i].y-y)*dx;den+=dx*dx;
+    }
+    if(u<=0)return null;
+    const roll=Math.atan2(v,u),pitch=Math.hypot(u,v)/den*settings.pitch/100;
+    if(!Number.isFinite(pitch)||pitch<.008||Math.abs(roll)>Math.PI/4)return null;
+    const board=Object.freeze({x,y,pitch,roll,cos:Math.cos(roll),sin:Math.sin(roll)});
+    const bias=neutral.map((p,i)=>{
+      const q=toGrid(board,p),key=byId[homes[i]];
+      if(i%5===0){
+        const inward=clamp(q.x,i===0?4.65:7.05,i===0?6.48:10.48);
+        return {x:clamp(q.x-inward,-1.45,1.45),y:clamp(q.y-2,-1.95,1.95)};
+      }
+      return {x:clamp(q.x-key.x,-1.25,1.25),y:clamp(q.y,-1.65,1.65)};
+    });
+    return {board,bias,palms};
+  }
+  function toGrid(a,p){
+    if(a.paper)return a.grid(p);
+    const x=p.x-a.x,y=p.y-a.y;
+    return {x:homeX+(x*a.cos+y*a.sin)/a.pitch,y:(y*a.cos-x*a.sin)/a.pitch};
+  }
+  function toImage(a,x,y){
+    if(a.paper)return a.image(x,y);
+    const dx=(x-homeX)*a.pitch,dy=y*a.pitch;
+    return {x:a.x+dx*a.cos-dy*a.sin,y:a.y+dx*a.sin+dy*a.cos};
+  }
+  function keyCenter(k){return {x:k.x,y:k.y};}
+  function pointFor(layout,index,p){
+    const q=toGrid(layout.board,p),off=layout.bias[index];
+    return {x:q.x-off.x,y:q.y-off.y};
+  }
+  function onBoard(p){return p.x>=0&&p.x<=15&&p.y>=-2.5&&p.y<=2.5;}
+  // The optional prior is used only to break a close tie between letters.
+  const words=('a am an and are as at be by can cat code come day desk do for from go good great hand have he hello help here home how i in is it just key keyboard know like live love me my new no not of ok on one or out please real right see she so some test text thank thanks that the their there they this time to today type typing up us use want we well what when where will with world would yes you your').split(' ');
+  function prior(prefix,ch){
+    const tail=prefix.slice(-18).toLowerCase().match(/[a-z]+$/)?.[0];
+    if(!tail||!/[a-z]/.test(ch))return 0;
+    const next=tail+ch;
+    if(words.includes(next))return .10;
+    if(words.some(w=>w.startsWith(next)))return .065;
+    return 0;
+  }
+  // Distance, key width, finger preference, taught offsets, and close word
+  // continuations. A context hint cannot overrule a clear geometric hit.
+  function rank(a,index,point,offsets={},prefix='',smart=true){
+    const local=index%5;
+    if(!a||!onBoard(point))return [];
+    if(a.paper){
+      if(local===0){
+        const k=byId.Space;
+        if(point.y<1.5||Math.abs(point.x-k.x)>k.w/2)return [];
+        return [{id:'Space',cost:0,raw:0,d:0}];
+      }
+      // Compare physical rectangles on both sides of a shared boundary.
+      // A step bonus for being just inside a key would conceal ambiguity.
+      const choices=[];
+      for(const k of keys){
+        const bias=offsets[k.id],dx=Math.max(0,Math.abs(point.x-k.x-(bias?.x||0))-(k.w-1)*.5);
+        const dy=Math.abs(point.y-k.y-(bias?.y||0)),d=Math.max(dx,dy);
+        if(d>1.25)continue;
+        const raw=d+.015*Math.min(dx,dy);
+        choices.push({id:k.id,d,raw,cost:raw});
+      }
+      choices.sort((a,b)=>a.cost-b.cost);
+      if(!choices.length||choices[0].d>.89)return [];
+      return choices.slice(0,4);
+    }
+    if(local===0){
+      const space=byId.Space;
+      if(Math.abs(point.x-space.x)>space.w/2||Math.abs(point.y-space.y)>.68)return [];
+      return [{id:'Space',cost:0,d:0,raw:0}];
+    }
+    const candidates=[];
+    for(const k of keys){
+      if(k.y===2)continue;
+      const offset=offsets[k.id];
+      const dx=Math.max(0,Math.abs(point.x-(offset?.x||0)-k.x)-(k.w-1)*.5);
+      const dy=Math.abs(point.y-(offset?.y||0)-k.y);
+      const d=Math.hypot(dx,dy);
+      if(d>1.16)continue;
+      const raw=d+(smart&&index!==k.finger?.115:0);
+      candidates.push({id:k.id,cost:raw,d,raw});
+    }
+    candidates.sort((a,b)=>a.raw-b.raw);
+    if(!candidates.length||candidates[0].d>.91)return [];
+    if(smart&&candidates[0].d>.32){
+      const first=candidates[0].raw;
+      for(const k of candidates)if(k.raw-first<.13&&k.id.length===1)k.cost-=prior(prefix,k.id);
+      candidates.sort((a,b)=>a.cost-b.cost);
+    }
+    return candidates.slice(0,4);
+  }
+  function teach(offsets,a,point,id,weight=1){
+    const k=byId[id];
+    if(!a||!k||k.y===2)return null;
+    const c=keyCenter(k),x=point.x-c.x,y=point.y-c.y;
+    if(Math.abs(x)>1.22||Math.abs(y)>1.16)return null;
+    const old=offsets[id]||{x:0,y:0,n:0};
+    const n=Math.min(old.n,5),amount=weight/(n+weight+.5);
+    return {...offsets,[id]:{
+      x:clamp(old.x+(x-old.x)*amount,-.57,.57),
+      y:clamp(old.y+(y-old.y)*amount,-.57,.57),
+      n:Math.min(40,n+1)
+    }};
+  }
+  function neighbours(a,b){
+    const u=byId[a],v=byId[b];
+    return !!(u&&v&&a!==b&&a.length===1&&b.length===1&&
+      Math.abs(u.y-v.y)<=1&&Math.abs(u.x-v.x)<=1.01);
+  }
+  // Each of the two labelled keys is tapped three times. Never apply a
+  // partial calibration. Ignore an isolated outlier and reject overlaps.
+  function trainPair(offsets,ids,samples){
+    if(!neighbours(ids[0],ids[1])||samples.length!==2)return {error:'请选择两个相邻的字符键'};
+    const centres=[],keys=ids.map(id=>byId[id]);
+    for(let i=0;i<2;i++){
+      const seq=samples[i];
+      if(seq.length<3||seq.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y)))return {error:'每个键需要三次敲击'};
+      const p={x:med(seq.map(q=>q.x)),y:med(seq.map(q=>q.y))};
+      const inliers=seq.filter(q=>dist(p,q)<=.27);
+      if(inliers.length<2)return {error:label(ids[i])+' 的三次落点较分散，请重试'};
+      const c=midpoint(inliers,x=>x);
+      if(Math.max(Math.abs(c.x-keys[i].x),Math.abs(c.y-keys[i].y))>.76)return {error:'偏差过大，请先检查纸张和蓝框的对齐'};
+      centres.push(c);
+    }
+    const [a,b]=centres,[u,v]=keys;
+    const delta=((b.x-a.x)*(v.x-u.x)+(b.y-a.y)*(v.y-u.y))/dist(u,v);
+    const spread=samples.map((seq,i)=>med(seq.map(p=>dist(p,centres[i]))));
+    if(delta<Math.max(.52,spread[0]+spread[1]+.25))return {error:'两键落点重叠或顺序相反，请按提示重试'};
+    const result={...offsets};
+    for(let i=0;i<2;i++){
+      const p=centres[i],k=keys[i];
+      result[ids[i]]={x:clamp(p.x-k.x,-.57,.57),y:clamp(p.y-k.y,-.57,.57),n:3};
+    }
+    for(let i=0;i<2;i++){
+      const k=keys[i],c=centres[i];
+      const first=rank({paper:true},k.finger,c,result,'',false);
+      if(first[0]?.id!==ids[i]||first[1]&&first[1].cost-first[0].cost<.19)return {error:'与其他按键太接近，请检查定位并重试'};
+    }
+    return {offsets:result};
+  }
+  function newSide(){return {reason:'waiting',trail:[],noise:[],ready:Infinity,last:null};}
+  function displacement(p,q){return {x:p.x-q.x,y:p.y-q.y};}
+  function jointMove(layout,hands){
+    if(!hands.every(Boolean))return false;
+    const {palms,board}=layout;
+    const [a,b]=hands.map((h,n)=>displacement(h.center,palms[n].center));
+    const da=Math.hypot(a.x,a.y)/board.pitch,db=Math.hypot(b.x,b.y)/board.pitch;
+    // A stretch of one hand should never drag the keyboard.
+    // A whole-keyboard turn or change of distance may pivot around one
+    // wrist. In that case only one centre moves, but both palms transform.
+    const rotate=hands.map((h,n)=>h.roll-palms[n].roll);
+    const zoom=hands.map((h,n)=>Math.log(h.span/palms[n].span));
+    const together=([l,r],limit,spread)=>l*r>0&&Math.min(Math.abs(l),Math.abs(r))>limit&&Math.abs(l-r)<spread;
+    if(Math.max(da,db)>.32&&(together(rotate,.155,.14)||together(zoom,.135,.11)))return true;
+    if(Math.min(da,db)<.46)return false;
+    const coherent=(a.x*b.x+a.y*b.y)/(da*db*board.pitch**2);
+    return coherent>.48||Math.min(da,db)>.84;
+  }
+  function local(h,i,pitch){
+    const id=tips[i],p=h.p[id],b=h.p[id-2],joint=h.p[id-1];
+    return {x:(p.x-h.center.x)/pitch,y:(p.y-h.center.y)/pitch,
+      z:(p.z-b.z)/pitch,arc:(p.y-2*joint.y+b.y)/pitch};
+  }
+  function shift(h,g,pitch){
+    const palm=dist(h.center,g.center)/pitch;
+    const common=tips.slice(1).filter((id,i)=>h.visible[i+1]&&g.visible[i+1]&&
+      Math.hypot(h.p[id].x-g.p[id].x-h.center.x+g.center.x,h.p[id].y-g.p[id].y-h.center.y+g.center.y)/pitch<Math.max(.24,.7*palm)).length;
+    return (palm>.30&&common>=3)||palm>.81||Math.abs(h.roll-g.roll)>.32||
+      Math.abs(Math.log(h.span/g.span))>.22;
+  }
+  // Paper supplies all grid coordinates, including the empty table before
+  // hands enter. Never fit the key positions to the hands in this mode.
+  function seatPaper(engine,hands,t,board){
+    if((engine.layout?.board||null)!==board||!engine.onPaper){
+      engine.flush();engine.sides=[newSide(),newSide()];engine.rest=[];engine.onPaper=true;
+      engine.layout=board?{board,palms:[null,null],bias:Array.from({length:10},()=>({x:0,y:0}))}:null;
+    }
+    for(let n=0;n<2;n++){
+      const h=hands[n],side=engine.sides[n];
+      if(!board||!h||h.facing<-.1){
+        side.reason=board&&h?'rotate':'waiting';side.ready=Infinity;side.trail=[];
+        if(board)engine.layout.palms[n]=null;
+        continue;
+      }
+      if(!engine.layout.palms[n]){
+        engine.layout.palms[n]={span:h.span};side.noise=Array(5).fill(.022);
+      }
+      const pitch=engine.layout.palms[n].span/3;
+      side.trail=side.trail.filter(q=>t-q.t<140);
+      const moving=side.trail.some(v=>shift(h,v.h,pitch));
+      side.trail.push({h,t});side.reason=moving?'move':'ready';
+      if(moving)side.ready=Infinity;
+      else if(!Number.isFinite(side.ready))side.ready=t;
+    }
+  }
+  function seat(engine,hands,t){
+    const {sides,options}=engine;
+    const moving=[false,false];
+    for(let n=0;n<2;n++){
+      const h=hands[n],side=sides[n];
+      if(!h){side.trail=[];side.reason='waiting';side.ready=Infinity;continue;}
+      if(h.facing<-.08){side.trail=[];side.reason='rotate';side.ready=Infinity;continue;}
+      const pitch=engine.layout?.board.pitch||h.span/3;
+      side.trail=side.trail.filter(v=>t-v.t<185);
+      moving[n]=side.trail.some(v=>shift(h,v.h,pitch));
+      side.trail.push({h,t});side.last=t;
+      side.reason=moving[n]?'move':engine.layout?'ready':h.visible.slice(1).every(Boolean)?'align':'partial';
+      if(moving[n])side.ready=Infinity;
+      else if(!Number.isFinite(side.ready))side.ready=t;
+    }
+    if(!hands.some(Boolean)){
+      engine.emptySince??=t;
+      if(engine.layout&&t-engine.emptySince>850){engine.layout=null;engine.flush();engine.moved=true;}
+    }else engine.emptySince=null;
+    if(engine.layout&&jointMove(engine.layout,hands)){
+      engine.layout=null;engine.rest=[];engine.moved=true;engine.flush();
+      for(const side of sides)side.reason='move';
+      return;
+    }
+    if(engine.layout)return;
+    if(!sides.every(side=>side.reason==='align')){
+      if(!sides.some(s=>s.reason==='waiting')||t-(engine.rest.at(-1)?.t??0)>150)engine.rest=[];
+      return;
+    }
+    const first=engine.rest[0]?.hands;
+    if(first&&hands.some((h,n)=>{
+      const pitch=h.span/3,ref=first[n];
+      return dist(ref.center,h.center)/pitch>.29||med(tips.slice(1).map(k=>dist(h.p[k],ref.p[k])/pitch))>.44;
+    }))engine.rest=[];
+    engine.rest.push({hands,t});
+    const target=engine.moved?570:860;
+    if(engine.rest.length<5||t-engine.rest[0].t<target)return;
+    const frames=engine.rest.map(frame=>frame.hands);
+    const layout=place(frames,options);engine.rest=[];
+    if(!layout){for(const side of sides)side.reason='rotate';return;}
+    engine.layout=layout;engine.moved=false;engine.flush();
+    for(let n=0;n<2;n++){
+      const side=sides[n];
+      side.reason='ready';side.ready=t;
+      side.noise=tips.map((_,i)=>{
+        const seq=frames.map(v=>local(v[n],i,layout.palms[n].span/3));
+        return clamp(med(seq.slice(1).map((v,k)=>dist(v,seq[k]))),.009,.135);
+      });
+    }
+  }
+  const reasonText={
+    waiting:'请让双手与手腕同时入镜',align:'保持自然打字姿势，正在定位',partial:'请露出两手的四根主键手指',
+    rotate:'请让指尖朝画面上方，可在设置中旋转',move:'双手停稳后自动定位',
+    boundary:'落在相邻键之间，暂未输入',unstable:'落点变化过快，暂未输入',
+    silent:'听到声音，未发现对应的手指动作',similar:'两指动作接近，这次没有输入',
+    outside:'落点超出键盘范围',noisy:'信号间隔过短',ready:'键盘已就位',gap:'画面中断，已暂停输入'
+  };
+  function sample(h,layout,i,t){
+    const p=pointFor(layout,5*h.n+i,h.p[tips[i]]);
+    return {...local(h,i,layout.palms[h.n].span/3),point:p,t,localEnergy:clamp(h.energy[i]||0,0,1)};
+  }
+  // Consensus is local to a stroke, never a long-running average. This
+  // removes a one-frame boundary jump without dragging a later keystroke.
+  function landing(series,hit,when){
+    const at=series.indexOf(hit),p=series[at-1],n=series[at+1],r=series[at+2];
+    const a=p&&hit.t-p.t<=82?p.point:null,b=hit.point,c=n&&n.t-hit.t<=82?n.point:null;
+    const after=r&&r.t-when<=148&&r.t-n.t<=82?r.point:null;
+    const median=(u,v,w)=>({x:med([u.x,v.x,w.x]),y:med([u.y,v.y,w.y])});
+    const mix=(u,v,k)=>({x:u.x*(1-k)+v.x*k,y:u.y*(1-k)+v.y*k});
+    // A finger that travelled through a border then settled before the next
+    // sample is better located at the stop than at the earlier sound time.
+    if(a&&c&&dist(b,c)>.20&&dist(a,b)>.19&&n.t-when<=82&&
+        (b.x-a.x)*(c.x-b.x)+(b.y-a.y)*(c.y-b.y)>.018){
+      if(!r)return {point:b,method:'moving',wait:true,uncertain:true};
+      if(after&&dist(c,after)<.17)return {point:mix(c,after,.35),method:'stop'};
+      return {point:b,method:'sweep',uncertain:true};
+    }
+    if(a&&c&&dist(a,c)<.38&&Math.min(dist(a,b),dist(b,c))>.26){
+      if(dist(a,b)>.91&&dist(b,c)>.91)return {point:b,method:'jump',uncertain:true};
+      return {point:median(a,b,c),method:'median'};
+    }
+    if(c&&dist(b,c)<.34){
+      if(after&&dist(b,after)<.35&&dist(c,after)<.26)return {point:median(b,c,after),method:'settled'};
+      return {point:mix(b,c,.36),method:'settled'};
+    }
+    if(a&&dist(a,b)<.33)return {point:mix(b,a,.24),method:'return'};
+    if(a&&c&&dist(b,c)>.40&&dist(a,b)>.40)return {point:b,method:'sweep',uncertain:true};
+    return {point:b,method:'instant'};
+  }
+  function boundaryCheck(board,point,index,candidates,offsets,guard){
+    if(!guard||!candidates.length)return false;
+    const first=candidates[0],k=byId[first.id],bias=offsets[first.id];
+    if(board.paper&&index%5===0){
+      return point.y<1.5+guard||Math.abs(point.x-k.x)>k.w/2-guard;
+    }
+    if(candidates.length<2)return false;
+    const second=candidates[1],other=byId[second.id];
+    // Test geometry before language and finger priors. The separation is
+    // twice the distance to a boundary between two normal adjacent keys.
+    const gap=Math.abs(first.d-second.d);
+    const dx=Math.abs(point.x-k.x-(bias?.x||0)),dy=Math.abs(point.y-k.y-(bias?.y||0));
+    const edge=Math.min(k.w/2-dx,.5-dy);
+    // A free-hand grid already adapts each fingertip to its resting position.
+    if(!board.paper)return gap<guard&&edge<guard*.5;
+    if(gap<guard*2)return true;
+    return edge<guard*.65&&second.d<.5+guard&&Math.abs(k.y-other.y)<=1;
+  }
+  // A neighbouring finger sliding along a row can change many pixels
+  // without a corresponding bend or downward movement.
+  function sideways(a,b){
+    return Math.abs(b.x-a.x)>.18&&Math.abs(b.y-a.y)<.075&&
+      Math.abs(b.z-a.z)<.042&&Math.abs(b.arc-a.arc)<.04;
+  }
+  function scoreMotion(series,when,noise,last){
+    // Look around the sound timestamp using both earlier and later frames.
+    // No elevated pose or previously held key is required.
+    const hit=series.reduce((best,q)=>!best||Math.abs(q.t-when)<Math.abs(best.t-when)?q:best,null);
+    if(!hit||Math.abs(hit.t-when)>103)return null;
+    let strength=0,signal=null;
+    for(let i=1;i<series.length;i++){
+      const b=series[i],a=series[i-1],dt=b.t-a.t;
+      if(b.t<when-112||a.t>when+59||dt<7||dt>158)continue;
+      const r=series[i+1];
+      const delta=dist(a,b),change=Math.abs(b.z-a.z),curve=Math.abs(b.arc-a.arc);
+      const factor=clamp(44/dt,.45,1.65);
+      const xy=Math.max(0,delta-noise*1.32);
+      const bend=Math.min(.28,change*.40+curve*.36);
+      const px=b.localEnergy;
+      if(xy<.019&&px<.125)continue;
+      if(sideways(a,b)||(xy<.019&&i>1&&sideways(series[i-2],a)))continue;
+      const brake=r&&r.t-b.t<135&&dist(b,r)<delta*.65;
+      const late=clamp(1-Math.abs(when-b.t)/190,.24,1);
+      // Suppress the earlier stroke's return, while preserving a fresh
+      // impulse at the next sound (including another strike on the same key).
+      const returning=b.t-last<165&&b.t<when-23;
+      // Lateral travel alone is weak evidence of a tap, particularly
+      // when the neighbouring finger is moving at the same time.
+      const sliding=delta>.16&&change<.037&&curve<.04&&px<.115;
+      const confidence=sliding?.09:(delta>.28&&change<.065&&px<.19?.42:1);
+      const energy=(Math.min(.53,xy)*.89+Math.min(bend,xy*1.7+px*.6)+px*.36)*factor*late*(brake?1.14:1)*(returning?.30:1)*confidence;
+      if(energy>strength){strength=energy;signal=b;}
+    }
+    return {strength,hit,signal};
+  }
+  function visualMotion(series,noise,threshold){
+    if(series.length<4)return null;
+    const [p,a,b,c]=series.slice(-4),dt=b.t-a.t,after=c.t-b.t;
+    if(dt>144||after>144||Math.min(dt,after)<7)return null;
+    const reach=dist(a,b),fall=dist(b,c);
+    const turn=(b.x-a.x)*(c.x-b.x)+(b.y-a.y)*(c.y-b.y);
+    const reverse=turn<-.28*reach*fall&&fall>.035;
+    const brake=fall/after<.42*reach/dt;
+    if(reach<Math.max(.078,noise*3.35)||reach>1.9||(!reverse&&!brake))return null;
+    // An approach can stop in mid-air as the finger travels to a neighbour.
+    // A marked bend towards the camera is not the downward impulse.
+    if(b.z-a.z<-.065)return null;
+    // The largest visual impulse may precede the stop by one frame.
+    // Keep the event tied to that impulse and the location tied to the stop.
+    if(brake&&reach>.18&&fall<.13&&dist(p,a)>.15&&a.t-p.t<=85&&dt<=82&&
+       a.localEnergy>.24&&a.z-p.z>.055&&
+       (a.x-p.x)*(b.x-a.x)+(a.y-p.y)*(b.y-a.y)>.018){
+      const strike=Math.min(.5,dist(p,a))+Math.min(.30,(a.z-p.z)*.64)+a.localEnergy*.38;
+      if(strike>=threshold)return {strength:strike,hit:b,signal:a};
+    }
+    if(sideways(a,b))return null;
+    const flex=Math.abs(b.z-a.z)+Math.abs(b.arc-a.arc)*.45;
+    const size=Math.min(.5,reach)+Math.min(.30,flex*.64)+b.localEnergy*.38;
+    if(size<threshold||flex<.046&&b.localEnergy<.16||(dist(p,b)<.06&&b.localEnergy<.22))return null;
+    return {strength:size,hit:b,signal:b};
+  }
+  class Engine{
+    constructor(settings={},offsets={}){
+      this.options={...senseDefaults,...settings};this.offsets=offsets;this.reset();
+    }
+    reset(){
+      this.sides=[newSide(),newSide()];this.audioMode=null;
+      this.layout=null;this.rest=[];this.emptySince=null;this.moved=false;this.onPaper=false;
+      this.lastFrame=null;this.lastHeard=-Infinity;this.flush();
+    }
+    flush(){
+      this.history=tips.concat(tips).map(()=>[]);this.pending=[];
+      this.used=[];this.previous=Array(10).fill(-Infinity);this.lastStroke=-Infinity;
+      this.focus=null;this.wake=Infinity;
+    }
+    configure(options,offsets=this.offsets){
+      const refresh=['pitch','rotate','mirror'].some(k=>options[k]!==this.options[k]);
+      this.options={...this.options,...options};this.offsets=offsets;
+      if(refresh)this.reset();else this.flush();
+    }
+    update(raw,t,aspect,aux={}){
+      if(this.lastFrame!==null&&(t-this.lastFrame>235||t<=this.lastFrame))this.reset();
+      this.lastFrame=t;
+      const {audio=false,knocks=[],prefix='',paused=false}=aux;
+      const hands=observe(raw,aspect),s=this.options,events=[],rejected=[],pendingKeys=[];
+      const mode=paused?'pause':audio?'listening':'visual';
+      if(mode!==this.audioMode){this.flush();this.audioMode=mode;this.wake=t;this.lastHeard=t-1;}
+      if(!Number.isFinite(this.wake))this.wake=t;
+      if(aux.paper!==undefined)seatPaper(this,hands,t,aux.paper);
+      else{
+        if(this.onPaper){this.layout=null;this.onPaper=false;this.flush();this.sides=[newSide(),newSide()];}
+        seat(this,hands,t);
+      }
+      if(!Number.isFinite(this.wake))this.wake=t;
+      const board=this.layout?.board||null,markers=Array(10).fill(null);
+      let best=null;
+      for(let n=0;n<2;n++){
+        const side=this.sides[n],h=hands[n];
+        for(let i=0;i<5;i++){
+          const j=5*n+i,series=this.history[j];
+          if(!h||!board||!h.visible[i]||side.reason==='rotate'){series.length=0;continue;}
+          const b=sample(h,this.layout,i,t);
+          const candidate=rank(board,j,b.point,this.offsets,prefix,s.smart)[0];
+          const off=candidate&&this.offsets[candidate.id];
+          const x=b.point.x-(off?.x||0),y=b.point.y-(off?.y||0);
+          if(onBoard({x,y}))markers[j]={index:j,x,y,id:candidate?.id||null};
+          if(paused||side.reason!=='ready'){series.length=0;continue;}
+          const prev=series.at(-1);
+          if(prev&&t-prev.t>165)series.length=0;
+          if(prev&&dist(prev,b)>2.1){series.length=0;}
+          series.push(b);while(series.length&&series[0].t<t-440)series.shift();
+          if(!prev||series.length<2)continue;
+          const m=dist(b,prev)-side.noise[i]*1.6+b.localEnergy*.3;
+          if(m>.075&&(!best||m>best.m)){
+            if(candidate)best={index:j,id:candidate.id,m,t};
+          }
+        }
+      }
+      if(best)this.focus=best;
+      if(this.focus&&(t-this.focus.t>295||!hands[this.focus.index<5?0:1]||!board||this.sides[this.focus.index<5?0:1].reason!=='ready'||paused))this.focus=null;
+      if(audio&&!paused&&board)for(const t0 of knocks){
+        if(!Number.isFinite(t0)||t0<=this.lastHeard||t0<this.wake||t0<t-340)continue;
+        this.lastHeard=t0;
+        this.pending.push(t0+s.lag);
+      }
+      const choose=(when,mic)=>{
+        const all=[];
+        for(let j=0;j<10;j++){
+          const side=this.sides[j<5?0:1],a=board,series=this.history[j];
+          if(!a||series.length<2||when<side.ready+110||when<this.wake+105)continue;
+          const noise=side.noise[j%5];
+          const r=mic?scoreMotion(series,when,noise,this.previous[j]):visualMotion(series,noise,.31-.024*s.sensitivity);
+          if(!r||!r.signal||r.strength<(mic?.130-.013*s.sensitivity:.20))continue;
+          const instant=mic?when:r.hit.t;
+          if(instant-this.previous[j]<(mic?100:210)||instant-this.lastStroke<(mic?78:105))continue;
+          if(r.signal.t<=(this.used?.[j]??-Infinity))continue;
+          all.push({...r,index:j,anchor:a,instant});
+        }
+        all.sort((x,y)=>y.strength-x.strength);
+        const top=all[0];
+        if(!top){
+          if(mic)rejected.push(this.sides.some(a=>a.reason==='ready')?'silent':this.sides.some(a=>a.reason==='move')?'move':'waiting');
+          return;
+        }
+        if(all[1]&&all[1].strength>top.strength*(mic?.87:.79)){
+          rejected.push('similar');return;
+        }
+        const {index,anchor,hit,instant,signal}=top;
+        const pick=landing(this.history[index],hit,instant);
+        // On slow cameras wait one extra frame only for a crossing where
+        // no stop could be observed yet. Never borrow a later keystroke.
+        if(mic&&pick.wait&&t-when<99&&this.pending.length===0)return 'wait';
+        const point=pick.point;
+        const candidates=rank(anchor,index,point,this.offsets,prefix,s.smart);
+        const id=candidates[0]?.id;
+        if(!id){rejected.push('outside');return;}
+        this.lastStroke=instant;this.previous[index]=instant;
+        this.used??=[];this.used[index]=signal.t;
+        // Do not reuse the same visual impulse for a second sound.
+        for(const seq of this.history)while(seq.length>1&&seq[1].t<=instant-15)seq.shift();
+        const record={id,index,t:instant,point,anchor,candidates,method:pick.method,source:mic?'sound':'visual',
+          strength:top.strength,margin:candidates.length>1?candidates[1].cost-candidates[0].cost:1};
+        this.focus=null;
+        if(!aux.training&&s.guard){
+          if(pick.uncertain){rejected.push('unstable');return;}
+          if(boundaryCheck(anchor,point,index,candidates,this.offsets,s.guard/100)){
+            rejected.push('boundary');pendingKeys.push(record);return;
+          }
+        }
+        events.push(record);
+      };
+      if(!paused){
+        if(audio){
+          while(this.pending.length&&t>=this.pending[0]+55){
+            const when=this.pending.shift();
+            if(t-when<=350&&choose(when,true)==='wait'){
+              this.pending.unshift(when);break;
+            }
+          }
+        }else choose(t,false);
+      }
+      return {hands,sides:this.sides,board,markers,focus:this.focus,events,rejected,pendingKeys,
+        seen:hands.reduce((x,h)=>x+(h?.active||0),0)};
+    }
+  }
+  // Single editor, with selection-aware edits. Nothing goes to Windows input.
+  const clusters=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  function boundary(text,pos,direction){
+    if(!clusters)return clamp(pos+direction,0,text.length);
+    if(direction<0)return clusters.segment(text).containing(pos-1)?.index??0;
+    const q=clusters.segment(text).containing(pos);
+    return q?q.index+q.segment.length:text.length;
+  }
+  class Editor{
+    constructor(){this.text='';this.start=0;this.end=0;this.caps=false;this.shift=false;this.undo=[];this.redo=[];this.last=null;}
+    snapshot(){return {text:this.text,start:this.start,end:this.end};}
+    select(a,b=a){this.start=clamp(a,0,this.text.length);this.end=clamp(b,this.start,this.text.length);}
+    memorize(){
+      this.undo.push(this.snapshot());if(this.undo.length>80)this.undo.shift();this.redo=[];
+    }
+    external(value,a,b){
+      if(value!==this.text){this.memorize();this.text=value;this.last=null;}
+      this.select(a,b);
+    }
+    replace(s,record=true){
+      if(record)this.memorize();
+      this.text=this.text.slice(0,this.start)+s+this.text.slice(this.end);
+      this.select(this.start+s.length);this.last=null;
+    }
+    key(id,event=null){
+      const {start:a,end:b}=this;
+      if(id==='Shift'||id==='ShiftR'){this.shift=!this.shift;return;}
+      if(id==='Caps'){this.caps=!this.caps;return;}
+      if(id==='Esc'){this.shift=false;this.caps=false;this.last=null;return;}
+      if(id==='Undo'||id==='Redo'){
+        const [from,to]=id==='Undo'?[this.undo,this.redo]:[this.redo,this.undo];
+        if(from.length){to.push(this.snapshot());Object.assign(this,from.pop());}
+        this.last=null;return;
+      }
+      if(id==='Left'||id==='Right'){
+        const dir=id==='Left'?-1:1;
+        this.select(a!==b?(dir<0?a:b):boundary(this.text,a,dir));this.last=null;return;
+      }
+      if(id==='Backspace'||id==='Delete'){
+        if(a===b&&((id==='Delete'&&b===this.text.length)||(id==='Backspace'&&!a)))return;
+        this.memorize();
+        if(a===b){
+          if(id==='Backspace')this.start=boundary(this.text,a,-1);else this.end=boundary(this.text,a,1);
+        }
+        this.replace('',false);return;
+      }
+      if(!Object.prototype.hasOwnProperty.call(byId,id))return;
+      const char=printable(id,this.shift,this.caps);
+      if(!char)return;
+      const shift=this.shift,caps=this.caps;
+      this.replace(char);this.shift=false;
+      if(event&&id.length===1)this.last={event,shift,caps,char,at:a};
+    }
+    correct(id){
+      const l=this.last;
+      if(!l||id.length!==1||!byId[id]||this.text.slice(l.at,l.at+l.char.length)!==l.char)return null;
+      this.memorize();this.select(l.at,l.at+l.char.length);
+      this.replace(printable(id,l.shift,l.caps),false);
+      return l.event;
+    }
+  }
+  const phrase='hello world 2026';
+  function compareKeys(actual,target=phrase){
+    // Edit-distance alignment counts an inserted press once instead of
+    // declaring every subsequent correctly typed key to be a mismatch.
+    const table=Array.from({length:target.length+1},()=>[]);
+    for(let i=0;i<=target.length;i++)for(let j=0;j<=actual.length;j++){
+      if(!i||!j){table[i][j]={wrong:0,missed:i,extra:j,total:i+j};continue;}
+      const sub=table[i-1][j-1],del=table[i-1][j],add=table[i][j-1];
+      const wrong=Number(actual[j-1]!==target[i-1]);
+      table[i][j]=[{...sub,wrong:sub.wrong+wrong,total:sub.total+wrong},
+        {...del,missed:del.missed+1,total:del.total+1},
+        {...add,extra:add.extra+1,total:add.total+1}].sort((a,b)=>a.total-b.total)[0];
+    }
+    return table[target.length][actual.length];
+  }
+  function archive(settings,offsets){
+    const data={v:85,settings:{},offsets:{}};
+    for(const [k,v] of Object.entries(senseDefaults)){
+      const raw=k==='mode'?Math.round(settings?.[k]):settings?.[k];
+      const limits={pitch:[70,135],mode:[0,2],guard:[0,16],sensitivity:[-5,5],lag:[-100,100]};
+      data.settings[k]=typeof v==='boolean'?(typeof raw==='boolean'?raw:v):
+        (Number.isFinite(raw)?clamp(raw,...limits[k]):v);
+    }
+    for(const k of keys){
+      const q=offsets?.[k.id];
+      if(q&&[q.x,q.y,q.n].every(Number.isFinite)&&Math.abs(q.x)<=.57&&Math.abs(q.y)<=.57&&q.n>=1&&q.n<=40){
+        data.offsets[k.id]={x:q.x,y:q.y,n:q.n};
+      }
+    }
+    return data;
+  }
+  return {Engine,Editor,archive,phrase,compareKeys,rows,keys,byId,homes,tips,shifted,label,printable,senseDefaults,reasonText,
+    observe,place,rank,teach,neighbours,trainPair,landing,boundaryCheck,toImage,toGrid,keyCenter,pointFor,onBoard,fingerName};
+});

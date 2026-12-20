@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "unit": "key pitch",
+  "cases": 960,
+  "accepted": 960,
+  "abstain": 0,
+  "before": {
+    "median": 0.115,
+    "p95": 0.205
+  },
+  "afterOrOriginal": {
+    "median": 0.0065,
+    "p95": 0.0176
+  },
+  "increasedByOverPoint08": 0,
+  "controls": 128,
+  "controlAcceptances": 0
+}

@@ -1,0 +1,8 @@
+# Optional local Windows x64 NVIDIA environment. Tested with CPython 3.12.
+# Install this first, then rtmlib==0.0.16 --no-deps to keep CUDA ORT
+# and a single OpenCV distribution. See GPU.md.
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+onnxruntime-gpu[cuda,cudnn]==1.32.0
+tqdm>=4.65,<5
+huggingface-hub==2.8.0
