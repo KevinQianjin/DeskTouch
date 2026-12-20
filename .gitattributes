@@ -1,0 +1,17 @@
+# Preserve byte-for-byte checks for packaged UI, models, source files and test fixtures.
+* -text
+*.dll binary
+*.exe binary
+*.ico binary
+*.wasm binary
+*.task binary
+*.png binary
+*.webp binary
+*.pdf binary
+*.onnx binary
+app/vendor/** linguist-vendored
+src/ui/components/liquid-glass/** linguist-vendored
+app/desk.js linguist-generated
+app/style.css linguist-generated
+app/measure.css linguist-generated
+validation/*.json linguist-generated

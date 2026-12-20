@@ -1,0 +1,35 @@
+# Local application state and user data
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+logs/
+reports/
+WebView*/
+trial-*.json
+layout-v*.json
+ime-scores.json
+profile.json
+*.mp4
+*.wav
+
+# Rebuilt app, downloads and optional model runtimes
+/DeskTouch.exe
+/CHECKSUMS.sha256
+*.zip
+*.zip.sha256
+*.onnx
+*.pt
+*.pth
+*.safetensors
+gpu-venv/
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
