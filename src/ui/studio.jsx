@@ -23,7 +23,7 @@ function Header({s}){
  const idle=s.phase==='idle',loading=s.phase==='loading',live=s.phase==='live'
  const camera=s.devices.find(c=>c.deviceId===s.device)
  return <header>
-   <div className="brand"><Fingerprint size={36} strokeWidth={1.6}/><strong>DeskTouch</strong><span>4.1</span></div>
+   <div className="brand"><Fingerprint size={36} strokeWidth={1.6}/><strong>DeskTouch</strong><span>5.0</span></div>
    {idle?<div className="devices">
     <GlassSelect tempo="quick" label={<span className="sr-only">USB 摄像头</span>} value={s.device||null} className="!gap-0 !w-full"
       onValueChange={id=>{s.device=id;s.problem='';s.notify()}} disabled={s.scanning||!s.device}
@@ -256,6 +256,8 @@ function Options({s}){
      <div className="switches">
        <Switch theme="dark" name="pads" label="动态指腹定位" checked={s.options.pads} onChange={()=>s.set('pads',!s.options.pads)} color="#2989fa" size="sm" labelSide="left"/>
        <Switch theme="dark" name="decoder" label="英文纠错和拼音候选" checked={s.options.decoder} onChange={()=>s.set('decoder',!s.options.decoder)} color="#2989fa" size="sm" labelSide="left"/>
+       <Switch theme="dark" name="contactClock" label="5.0 敲击定时与落点修正" checked={s.options.contactClock} onChange={()=>s.set('contactClock',!s.options.contactClock)} color="#2989fa" size="sm" labelSide="left"/>
+       {s.options.contactClock&&s.options.smart&&s.options.pads&&!s.options.gpuMesh&&<Switch theme="dark" name="ink" label="印刷字形辅助（实验）" checked={s.options.ink} onChange={()=>s.set('ink',!s.options.ink)} color="#2989fa" size="sm" labelSide="left"/>}
        <Switch theme="dark" name="contactGuard" label="过滤移手和重复敲击" checked={s.options.contactGuard} onChange={()=>s.set('contactGuard',!s.options.contactGuard)} color="#2989fa" size="sm" labelSide="left"/>
        <Switch theme="dark" name="tcn" label="时序辅助判敲" checked={s.options.tcn} onChange={()=>s.set('tcn',!s.options.tcn)} color="#2989fa" size="sm" labelSide="left"/>
        <Switch theme="dark" name="gpuMesh" label={'RTX GPU 引擎'+(s.gpuStatus==='connected'?' ('+(s.gpuMesh?.lastMs||0)+'ms)':s.gpuStatus==='fallback'?' · 已回退 CPU':s.gpuStatus==='connecting'?' · 启动中':'')} checked={s.options.gpuMesh} onChange={()=>s.set('gpuMesh',!s.options.gpuMesh)} color="#2989fa" size="sm" labelSide="left"/>
@@ -308,7 +310,7 @@ function Sheet({s}){
     <div className="how"><Hand/><p><b>指腹定位</b>先用默认的 MediaPipe 追踪和动态指腹定位，保留「GPU 加速」。点「自然练习」，按平时的姿势打前五段。每段核对后点「确认并学习」，最后点「保存配置」。看到「个人落点生效」即可。练习可随时退出。</p></div>
     <div className="how"><ScanLine/><p><b>邻键或漏键</b>试打后直接补练最常混淆的两组键。蓝圈是指尖，橙点是估计落点。漏键多时，先看有效帧率和可判键帧数。麦克风只辅助对时，可开关各测一轮。</p></div>
     <div className="how"><ScanLine/><p><b>落点短测</b>在「试打对比」里选「落点短测」。按提示轻敲或只移手，十次敲击结束会自动评分。确认想保留的样本再保存。调试模式下，虚线圈显示上次估计落点的误差范围。</p></div>
-    <div className="how"><Keyboard/><p><b>试打与验证</b>在「试打对比」选「落点短测」，每次轻敲一个字母，移手时不敲。普通试打可比较同一轮的 2.1 原始键、4.1 原始键和文字。可换实体键盘打同一段。仅在主动勾选时保存本轮关节和练习记录。</p></div>
+    <div className="how"><Keyboard/><p><b>试打与验证</b>在「试打对比」选「落点短测」，每次轻敲一个字母，移手时不敲。普通试打可比较同一轮的 2.1 原始键、4.1 对照、5.0 原始键和文字。可换实体键盘打同一段。仅在主动勾选时保存本轮关节和练习记录。</p></div>
     <div className="how"><Hand/><p><b>两种落点复核</b>设置中可开启本机 PressureVision++ 查看指腹建议和试打对照。点「AI 落点」可请 DeepSeek 复核这一次，裁图要先在设置中开启，再逐次勾选确认。两者都不会自动输入。</p></div>
     <div className="how"><ScanLine/><p><b>旧版斜拍训练可选</b>启用时，对应食指优先走已有的 F/G 校准，不重复学习偏差。如要改用自然练习，可在设置里关闭该食指的斜拍补偿。</p></div>
     <div className="how"><ScanLine/><p><b>正视画面</b>点「正视」可看拉正的纸面和估计落点。手指悬空时仍有视差。切到透明键盘，蓝框应沿着纸上的键帽。若错位，铺平纸张、移开手并点重新定位。用纸胶带固定纸张边缘，避开角标。键盘位置不随手掌移动。</p></div></>:<>

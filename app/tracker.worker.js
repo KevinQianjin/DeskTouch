@@ -1,6 +1,7 @@
 /* One frame in flight. The UI never queues recordings or transfers frames off-device. */
 'use strict';
-importScripts('vendor/vision_bundle.js','paper.js','pressure.js','outline.js','surface.js');
+importScripts('vendor/vision_bundle.js','paper.js','pressure.js','outline.js','surface.js','ink.js');
+const inkReference=new DeskInk.Reference();
 const pressureCrops=new DeskPressure.Crops();
 let paperImage=null,paperCtx=null,lastScan=-Infinity;
 function scanSheet(bitmap,t,surface){
@@ -406,6 +407,9 @@ self.onmessage=async function(e){
       stage('registration');
       if(e.data.keyPitch){try{fingerEdges(e.data,found,surface);}catch{edgeCanvas=null;edgeCtx=null;}}
       if(e.data.pressure){try{pressureCrops.save(e.data,found);}catch{pressureCrops.reset();}}
+      if(e.data.ink||inkReference.signature){
+        try{inkReference.apply(surface,e.data.ink,found,e.data.epoch+'/'+revision);}catch{inkReference.reset();}
+      }
       stage('outline');
       deliver({type:'result',t,seq:e.data.seq,hands:found,revision,front,area,tags,epoch:e.data.epoch,
         shared:!!surface,delegate:model===graphicsModel?'webgl':'cpu',glBlocked});

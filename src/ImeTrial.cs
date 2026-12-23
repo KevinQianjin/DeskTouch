@@ -180,7 +180,7 @@ internal sealed class ImeTrial : Form {
     }
     internal ImeTrial(string scoreFile){
         path=scoreFile;
-        Text="DeskTouch 4.1  ·  中文对照";
+        Text="DeskTouch 5.0  ·  中文对照";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         AutoScaleMode=AutoScaleMode.None;BackColor=bg;ForeColor=light;
         using(var g=CreateGraphics())scale=g.DpiX/96f;

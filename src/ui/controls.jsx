@@ -13,6 +13,7 @@ function ApiKey({s}){
 export function MoreControls({s}){
  const p=s.personal(s.live?.board)
  const edges=Object.values(p?.outline||{}).reduce((n,a)=>n+a.length,0)
+ const stops=React.useMemo(()=>p?.stops?.length?window.DeskContact.train(p.stops):null,[p])
  const enabled=p?.outline&&window.DeskOutline.fit(p.outline)
  return <div className="precisionPane">
   <div className="line3">
@@ -37,6 +38,10 @@ export function MoreControls({s}){
     <button className="action3" id="forgetPins" onClick={()=>s.removePins()}>仅清除邻键定位</button></div>}
   {s.lens&&s.useLens&&s.live?.lensActive&&<p className="fineprint">已启用 F/G 补偿。该食指的落点由旧校准处理，不重复学习。</p>}
   {p&&s.options.smart&&s.options.tcn&&<p className="fineprint">{window.DeskTemporal.ready(p.temporal)?'已可比较个人时序模型，日常输入不受影响。':'时序对照需要至少 32 个有效动作和 24 个伴随动作，目前 '+(p.temporal?.positive.length||0)+' 和 '+(p.temporal?.negative.length||0)+' 个。'}</p>}
+  {s.options.contactClock&&s.options.paper&&<p className="fineprint" id="contactState">
+    {s.options.smart&&s.options.tcn&&(stops?'个人敲击辅助已启用。':'个人敲击辅助需 20 组有效样本并通过检验，当前 '+(p?.stops?.length||0)+' 组。')}
+    {s.options.ink&&s.options.pads&&s.options.smart&&!s.options.gpuMesh?'请短暂移开双手，让镜头读取纸上字形。':''}
+  </p>}
   {!s.options.gpuMesh&&<section className="spotOpt">
     <div className="line3"><b>MediaPipe 手部追踪</b><label className="jointConsent">
       <input id="glToggle" type="checkbox" checked={!!s.options.webgl} onChange={e=>s.set('webgl',e.target.checked)}/>GPU 加速</label></div>
@@ -76,7 +81,7 @@ export function MoreControls({s}){
          onChange={e=>s.setPictures(e.target.checked)}/>准备局部裁图</label>
     </div>
     <ApiKey s={s}/>
-    <p className="fineprint">字母待选或打错时，点「AI 落点」。开启裁图后在内存短暂保留键区，停止摄像头后关闭。每次先预览，确认才发送。原样、练习和系统输出时停用。</p>
+    <p className="fineprint">字母待选或打错时，点「AI 落点」可在本机选择实际按键并学习。开启裁图后在内存短暂保留键区，停止摄像头后关闭。每次先预览，确认才发送。原样、练习和系统输出时停用。</p>
   </section>}
   <div className="line3">
     <span>Windows 输出</span><button className="action3" id="openOutput"
@@ -125,6 +130,11 @@ export function LandingPanel({s}){
         <span>{f(r.dx)}</span><span>{f(r.dy)}</span><span>{r.score<0?'无':r.score+'/100'}</span></div>)}
     </div>
     <p className="fineprint">指腹相对键中心的偏移，向右、向下为正。单位为键距。接近方向 {d.data.direction.map(f).join(' / ')}。</p>
+    {!d.sent&&s.options.smart&&<div className="measureActions" id="localLabel">
+      <span>本机确认并学习</span>
+      {d.data.keys.map(r=><button type="button" key={r.key} className="action3" disabled={!!s.remote}
+        onClick={()=>s.confirmLocal(r.key)}>{k.label(r.key)}</button>)}
+    </div>}
     {d.url?<div className="spotWithImage">
       <img width="224" height="224" src={d.url} alt="本次敲击的局部裁图，将按此预览原样发送" draggable={false}/>
       <div>

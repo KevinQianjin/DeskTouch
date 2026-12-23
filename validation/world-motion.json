@@ -21,14 +21,14 @@
         {
           "contactGuard": true,
           "n": 240,
-          "ok": 159,
-          "missed": 81,
+          "ok": 168,
+          "missed": 72,
           "wrong": 0,
           "extra": 0,
           "near": 0,
-          "matched": 152,
-          "timedRight": 152,
-          "events": 159
+          "matched": 164,
+          "timedRight": 164,
+          "events": 168
         }
       ]
     },
@@ -51,14 +51,14 @@
         {
           "contactGuard": true,
           "n": 240,
-          "ok": 162,
-          "missed": 78,
+          "ok": 174,
+          "missed": 66,
           "wrong": 0,
           "extra": 0,
           "near": 0,
-          "matched": 154,
-          "timedRight": 148,
-          "events": 162
+          "matched": 170,
+          "timedRight": 168,
+          "events": 174
         }
       ]
     },
@@ -111,14 +111,14 @@
         {
           "contactGuard": true,
           "n": 240,
-          "ok": 231,
-          "missed": 9,
+          "ok": 232,
+          "missed": 8,
           "wrong": 0,
           "extra": 0,
           "near": 0,
-          "matched": 231,
-          "timedRight": 231,
-          "events": 231
+          "matched": 232,
+          "timedRight": 232,
+          "events": 232
         }
       ]
     },

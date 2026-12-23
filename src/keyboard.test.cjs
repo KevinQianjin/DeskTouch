@@ -227,7 +227,7 @@ test('both thumbs can glide along the same space key, neither is fixed to a sing
 });
 test('mode and settings store no hand geometry or video frame data',()=>{
   const saved=K.archive({mode:2,mirror:true,board:new Rig().e.layout.board}, {});
-  assert.equal(saved.v,410);assert.equal(saved.settings.mode,2);assert.equal(saved.settings.mirror,true);
+  assert.equal(saved.v,500);assert.equal(saved.settings.mode,2);assert.equal(saved.settings.mirror,true);
   assert.ok(!('board' in saved.settings));assert.equal(K.archive({mode:-7},{}).settings.mode,0);
   assert.equal(K.senseDefaults.mode,0);
 });

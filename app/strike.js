@@ -95,9 +95,13 @@
       for(const item of this.items){
         if(!item.hold||item.at>=now)continue;
         const age=now-item.at;
-        const decision=age>90?'expired':refine(item.record,++item.seen);
+        const limit=item.record.window?.wait??90;
+        const decision=age>limit?'queueTimeout':refine(item.record,++item.seen);
         if(decision==='lost')item.lost=true;
-        if(decision||item.seen>=2||age>=90){item.hold=false;item.ambiguous=decision!=='confirmed';}
+        if(decision||item.seen>=2||age>=limit){
+          item.hold=false;item.ambiguous=decision!=='confirmed';
+          if(item.record.window)item.record.review={age,seen:item.seen,result:decision||'uncertain'};
+        }
       }
       while(this.items.length&&!this.items[0].hold)emit(this.items.shift());
     }

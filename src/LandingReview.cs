@@ -29,7 +29,7 @@ sealed partial class DeskTouch
     internal static Form SessionPrompt(out TextBox keyEntry)
     {
         var win=new Form {
-            Text="DeskTouch 4.1  ·  DeepSeek",
+            Text="DeskTouch 5.0  ·  DeepSeek",
             StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,
             MaximizeBox=false,MinimizeBox=false,ShowInTaskbar=false,
             AutoScaleMode=AutoScaleMode.Dpi,AutoScaleDimensions=new SizeF(96,96),

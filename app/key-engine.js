@@ -1,4 +1,4 @@
-/* DeskTouch 4.1. Width-normalised coordinates, monotonic milliseconds.
+/* DeskTouch 5.0. Width-normalised coordinates, monotonic milliseconds.
    Optional paper-plane lift model & height-aware pad back-projection. A stroke is attributed to one finger at one time. */
 (function(root,make){
   const keyboard=make();
@@ -15,6 +15,7 @@
   const Precision=typeof module!=='undefined'&&module.exports?require('./precision.js'):globalThis.DeskPrecision;
   const Outline=typeof module!=='undefined'&&module.exports?require('./outline.js'):globalThis.DeskOutline;
   const Strike=typeof module!=='undefined'&&module.exports?require('./strike.js'):globalThis.DeskStrike;
+  const Contact=typeof module!=='undefined'&&module.exports?require('./contact-time.js'):globalThis.DeskContact;
   const Impact=typeof module!=='undefined'&&module.exports?require('./impact.js'):globalThis.DeskImpact;
   const Pulse=typeof module!=='undefined'&&module.exports?require('./pulse.js'):globalThis.DeskPulse;
   const Mesh=typeof module!=='undefined'&&module.exports?require('./mesh-contact.js'):globalThis.DeskMesh;
@@ -45,7 +46,7 @@
   row([['Undo',1.5],['Left',1.25],['Right',1.25],['Space',7],['Delete',1.5],['Esc',1.25],['Redo',1.25]],'4320789');
   const labels={Shift:'Shift',ShiftR:'Shift',Backspace:'退格',Caps:'Caps',Enter:'回车',Tab:'Tab',Space:'空格',Left:'←',Right:'→',Delete:'删除',Undo:'撤销',Redo:'重做',Esc:'Esc'};
   const label=id=>labels[id]||id?.toUpperCase()||'';
-  const senseDefaults={pitch:100,paper:true,mode:0,pads:true,padStrength:100,guard:8,sensitivity:0,contactGuard:true,lag:0,smart:true,outline:true,webgl:true,decoder:true,tcn:true,gpuMesh:false,mirror:false,rotate:false};
+  const senseDefaults={pitch:100,paper:true,mode:0,pads:true,padStrength:100,guard:8,sensitivity:0,contactGuard:true,contactClock:true,ink:false,lag:0,smart:true,outline:true,webgl:true,decoder:true,tcn:true,gpuMesh:false,mirror:false,rotate:false};
   const printable=(id,shift,caps)=>id==='Space'?' ':id==='Tab'?'\t':id==='Enter'?'\n':
     id.length!==1?'':/[a-z]/.test(id)?(shift!==caps?id.toUpperCase():id):shift?(shifted[id]||id):id;
   // All observations use units of the image width, including the vertical axis.
@@ -70,7 +71,7 @@
       const active=visible.filter(Boolean).length;
       const score=active+(h.score||0);
       if(slots[n]&&slots[n].score>=score)continue;
-      slots[n]={n,p,world:h.world||null,gpu:!!h.gpu,center,span,roll,facing,score,visible,active,energy:h.energy||[],shadow:h.shadow||[],depth:h.depth||[],outline:h.outline||[],flow:h.flow||[]};
+      slots[n]={n,p,world:h.world||null,gpu:!!h.gpu,center,span,roll,facing,score,visible,active,energy:h.energy||[],shadow:h.shadow||[],depth:h.depth||[],outline:h.outline||[],print:h.print,flow:h.flow||[]};
     }
     return slots;
   }
@@ -578,7 +579,7 @@
       this.gate=new T.Gate();this.gate.reset();
       this.history=tips.concat(tips).map(()=>[]);this.pending=[];
       this.fingers=Array.from({length:10},()=>new Strike.Finger());
-      this.queue=new Strike.Queue();this.sync=new Precision.Synchronizer();this.recent=[];
+      this.clock=new Contact.Clock();this.queue=new Strike.Queue();this.sync=new Precision.Synchronizer();this.recent=[];
       this.lastIndex=-1;this.lastHand=[null,null];this.trace=[];this.lastWeak=-Infinity;
       this.filters=tips.concat(tips).map(()=>OneEuro?new OneEuro.PointFilter2D(2.8,0.65,1.0,0.85):null);
       this.latch=Array(10).fill(null);
@@ -614,12 +615,15 @@
       if(!Number.isFinite(this.wake))this.wake=t;
       const board=this.layout?.board||null,markers=Array(10).fill(null);
       const diagnostics=[],weak=[],source=aux.source||(raw.some(h=>h.gpu)?'gpu':'cpu');
+      const adaptive=!!(s.contactClock&&board?.paper&&!aux.training&&!paused);
+      if(adaptive)this.clock.tick(t);
       const current=board?.paper&&s.smart!==false&&!aux.training&&Precision.matches(aux.profile,board,source,aux.pad?.strength??0)?aux.profile:null;
       if(this.personal!==current){this.personal=current;this.model=Precision.prepare(current);}
       const timeModel=current&&aux.timeModel||null;
       const pose=board?.paper&&Pose?Pose.estimate(board,aspect):null;
       const log=(reason,r=null)=>diagnostics.push({reason,uid:r?.uid??++this.counter,t:r?.t??t,index:r?.index??null,
-        key:r?.id??null,top:r?.candidates?.slice(0,3).map(c=>c.id)||[],method:r?.method??'',source:r?.source??source});
+        ...(r?.review?{review:r.review}:{}),...(r?.window?{cadence:r.window.cadence,wait:r.window.wait}:{}),
+        ...(r?.timing?{timing:r.timing}:{}),key:r?.id??null,top:r?.candidates?.slice(0,3).map(c=>c.id)||[],method:r?.method??'',source:r?.source??source});
       const lens=!aux.training&&aux.lens&&T.matches(aux.lens.view,board)?aux.lens:null;
       const usePads=!!(board?.paper&&aux.pad);
       const exact=usePads&&T.matches(aux.pad.model?.view,board);
@@ -673,6 +677,10 @@
             }
             if(i&&s.smart&&s.outline!==false&&!h.gpu&&h.outline[i]&&lens?.index!==j&&Outline)
               b.outline=Outline.displacement(board,h.p[tips[i]],h.outline[i]);
+            if(adaptive){
+              b.tip=p.tip;
+              if(s.ink&&h.print&&!h.gpu)b.print=h.print;
+            }
             contacts[j]=p;
             if(i===1)h.pad=p;
             b.point={x:p.x,y:p.y};
@@ -708,7 +716,8 @@
           if(lat&&lat.pressed){
             const lifted=(b.z-lat.z<-.045)||(b.y-lat.y<-.055);
             const movedKey=dist(b.point,lat.point)>.52;
-            if(lifted||movedKey||b.rearmed||b.opticalLift)this.latch[j]=null;
+            if(adaptive&&!b.tilt&&Number.isFinite(b.reach)?this.clock.arm(j,b,lat,this.fingers[j].jitter):
+              lifted||movedKey||b.rearmed||b.opticalLift)this.latch[j]=null;
           }
           if(!prev||series.length<2)continue;
           const m=dist(b,prev)-side.noise[i]*1.6+b.localEnergy*.3;
@@ -760,6 +769,7 @@
           this.latch[index]={pressed:true,t:instant,point,z:hit.z,y:hit.y};
           this.fingers[index].commit(hit);
         }
+        if(adaptive)this.clock.consume(record,hit,last,this.latch[index]?.pressed===true);
         this.used[index]=record.signalTime;
         this.lastHand[Math.floor(index/5)]=Impact.remember(record,hit);
         while(seq.length>1&&seq[1].t<=instant-15)seq.shift();
@@ -767,14 +777,18 @@
       const refine=(record,seen)=>{
         const {index,point}=record,seq=this.history[index],last=seq.at(-1),before=seq.at(-2);
         if(!last||last.t!==t||!before||record.anchor!==board||!hands[index<5?0:1])return 'lost';
-        if(record.rebounded||record.unsettled||last.t-record.signalTime>163||last.z<record.bottom.z-.067||
+        if(record.window){
+          const reason=Contact.review(record,last,before,this.clock,board,this.lastStroke);
+          if(reason)return reason;
+        }
+        if(record.rebounded||record.unsettled||!record.window&&last.t-record.signalTime>163||last.z<record.bottom.z-.067||
            before.t<record.signalTime||dist(point,last.point)>.29||dist(before.point,last.point)>.155)return 'expired';
         const q={x:.21*point.x+.34*before.point.x+.45*last.point.x,y:.21*point.y+.34*before.point.y+.45*last.point.y};
         const offsets=record.method==='compensated'?tiltOffsets:Precision.offsetsAt(this.model,index,byId,q,this.offsets);
         const original=rank(board,index,q,offsets,prefix,s.smart);
         const model=record.method==='compensated'?null:this.model;
         const edge=model&&last.outline?Outline.stable(seq,last):null;
-        const list=Precision.rank(original,byId,index,q,model,record.direction,.02,pose,offsets,s.smart,record.predicted,edge);
+        const list=Precision.rank(original,byId,index,q,model,record.direction,.02,pose,offsets,s.smart,record.predicted,edge,record.fieldContext);
         if(!list.length||!record.candidates.slice(0,2).some(c=>c.id===list[0].id))return 'expired';
         const win=byId[list[0].id];
         if(win.id.length!==1||dist(last.point,before.point)>.105)return;
@@ -785,7 +799,7 @@
         const resolve=p=>{
           const o=record.method==='compensated'?tiltOffsets:Precision.offsetsAt(model,index,byId,p,this.offsets);
           return Precision.rank(rank(board,index,p,o,prefix,s.smart),byId,index,p,model,
-            record.direction,.02,pose,o,s.smart,record.predicted,edge)[0]?.id;
+            record.direction,.02,pose,o,s.smart,record.predicted,edge,record.fieldContext)[0]?.id;
         };
         if(resolve(last.point)!==win.id||resolve(before.point)!==win.id)return;
         record.point=q;record.id=win.id;record.method='refined';record.contactTime=last.t;
@@ -801,7 +815,7 @@
       };
       const emit=item=>{
         const r=item.record;
-        delete r.bottom;r.decided=t;
+        delete r.bottom;delete r.fieldContext;r.decided=t;
         if(item.lost){log('lost',r);return;}
         if(item.ambiguous){rejected.push('boundary');pendingKeys.push(r);weak.push(r);log('boundary',r);return;}
         events.push(r);log('submitted',r);
@@ -832,10 +846,17 @@
           if(!covered&&a.paper&&pose?.valid&&!aux.training&&j%5!==0){
             const fast=Pulse.optical(series,s.sensitivity,t,this.previous[j]??-Infinity);
             if(!r&&!mic&&!fallback)r=Pulse.sparse(series,s.sensitivity)||
-              Pulse.learned(series,this.model?.probability,Precision.features);
+              Pulse.learned(series,this.model?.probability,Precision.features)||
+              (adaptive&&s.contactGuard?Contact.shortStop(series,s.sensitivity):null);
+            if(adaptive&&s.contactGuard&&!mic&&!fallback&&!r)
+              r=Contact.bridged(series,s.sensitivity,pose,Pose.backProject);
+            if(adaptive&&fast){
+              fast.flow=Contact.peak(fast.flow,series.at(-2),series.at(-1));
+              fast.point={x:fast.hit.point.x+fast.flow.dx,y:fast.hit.point.y+fast.flow.dy};
+            }
             if(fast&&fast.flow.t>this.wake+90&&fast.flow.t>finger.consumed&&
                (!mic||Math.abs(fast.flow.t-when)<72)&&
-               (!r||Math.abs(fast.flow.t-r.hit.t)<77&&fast.strength>r.strength*.85))r=fast;
+               (!r||Math.abs(fast.flow.t-r.hit.t)<77&&fast.strength>r.strength*(adaptive&&fast.flow.rebound&&fast.flow.quality>.78&&fast.flow.cross<.08?.68:.85)))r=fast;
           }
           if(!covered&&!r?.flow&&r?.signal?.ray&&!r.projected&&!r.burst){
             const p=r.signal;
@@ -872,7 +893,12 @@
             r.signal.rearmed&&r.signal.localEnergy>=.16&&r.strength>.275;
           if(!mic&&!covered&&!r.short&&!clearDown&&s.tcn!==false&&TCN&&series.length>=6&&pTap<.22&&r.strength<.44)continue;
           if(!mic&&!covered&&!r.normalImpact&&!r.projected&&j%5===0&&r.hit?.point?.y>2.35&&(r.strength<.46||(pTap<.40&&r.strength<.65)))continue;
-          const instant=mic?when:r.flow?.t??r.hit.t;
+          const instant=mic?when:r.flow?.t??r.bridge??r.hit.t;
+          if(adaptive&&!covered){
+            r.moment=Contact.reconstruct(r,series);
+            if(r.moment?.optical)r.point=r.moment.point;
+            if((r.flow||Number.isFinite(r.signal.reach))&&this.clock.repeated(j,r)){log('echo',{index:j,t:instant});mark(j,r.signal);continue;}
+          }
           if(s.contactGuard&&!mic&&a.paper&&!covered&&!aux.training&&!r.signal.ray){
             const evidence=r.evidence=Impact.assess(r,series,j,s.sensitivity);
             if(evidence){
@@ -905,6 +931,14 @@
           if(predicted){
             r.strength*=1+(predicted.tap-.5)*.66;personal=predicted.tap*.8+personal*.2;
           }
+          if(adaptive&&r.evidence){
+            const local=s.tcn?this.model?.motion?.(Contact.vector(series,series.indexOf(r.signal))):undefined;
+            r.confidence=Contact.fuse(r,personal,pTap,local);
+            if(Contact.weakStop(r,this.clock.dt)){
+              log('unsettled',{index:j,t:instant});mark(j,r.signal);continue;
+            }
+            if(r.confidence!=null)r.strength*=.80+.36*r.confidence;
+          }
           all.push({...r,pTap,predicted,personal,index:j,anchor:a,instant});
         }
         all.sort((x,y)=>y.strength-x.strength);
@@ -929,7 +963,7 @@
           const energyLead=(top.signal?.localEnergy||0)-(second.signal?.localEnergy||0);
           const tcnLead=(top.pTap||0)-(second.pTap||0);
           const coupledWin=sameHand&&(energyLead>.08||tcnLead>.12||(Math.abs(top.index-second.index)===1&&top.strength>second.strength*1.03));
-          if(!coupledWin&&top.personal-second.personal<.18){
+          if(!coupledWin&&!(adaptive&&Contact.fingerWins(top,second))&&top.personal-second.personal<.18){
             const ids=all.slice(0,2).map(q=>rank(board,q.index,q.hit.point,this.offsets,'',false)[0]).filter(Boolean);
             const uncertain={uid:++this.counter,t:top.instant,index:top.index,id:ids[0]?.id,candidates:ids,point:top.hit.point,method:'coupled',source:mic?'sound':'visual'};
             mark(top.index,top.signal);mark(second.index,second.signal);
@@ -937,12 +971,12 @@
           }
         }
         const {index,anchor,hit,instant,signal}=top;
-        const pick=top.flow?{point:top.point,method:'optical'}:top.burst?{point:hit.point,method:'rapid'}:(top.projected||top.normalImpact)&&top.departing?{point:hit.point,method:'bottom'}:top.tiltPoint?{point:T.personal(lens,top.tiltPoint),method:'compensated'}:landing(this.history[index],hit,instant);
+        const pick=top.bridge!=null?{point:top.point,method:'bridge'}:top.flow?{point:top.point,method:'optical'}:top.burst?{point:hit.point,method:'rapid'}:(top.projected||top.normalImpact)&&top.departing?{point:hit.point,method:'bottom'}:top.tiltPoint?{point:T.personal(lens,top.tiltPoint),method:'compensated'}:landing(this.history[index],hit,instant);
         // On slow cameras wait one extra frame only for a crossing where
         // no stop could be observed yet. Never borrow a later keystroke.
         if(mic&&pick.wait&&t-when<99&&this.pending.length===0)return 'wait';
         let point=pick.point;
-        if(top.evidence&&pose?.valid&&s.smart&&s.guard){
+        if(top.bridge==null&&top.evidence&&pose?.valid&&s.smart&&s.guard){
           const raw=rank(anchor,index,point,{},'',false);
           if(!raw.slice(0,2).some(c=>this.offsets[c.id]||this.model?.pins?.[c.id])){
             const stable=Impact.lateral(this.history[index],top,point,raw,pose,byId)||
@@ -950,8 +984,12 @@
             if(stable)point=stable;
           }
         }
+        // World-relative or optical motion is needed to separate approach
+        // direction from planar drift. Retain the calibrated fallback otherwise.
+        const context=adaptive&&!top.tiltPoint&&s.smart&&(Number.isFinite(signal.reach)||top.flow||signal.print)?Contact.context(top,this.history[index],point):null;
         const offsets=top.tiltPoint?tiltOffsets:Precision.offsetsAt(this.model,index,byId,point,this.offsets);
         const descriptor=Precision.describe(this.history[index],hit,signal,this.history,index);
+        if(context&&Number.isFinite(context.arc))descriptor.flex=context.arc;
         const contact=contactFrame(this.history[index],hit,pick);
         if(!top.flow&&!top.tiltPoint&&contact.outline&&dist(point,contact.point)<.23){
           const measure=Outline.stable(this.history[index],contact);
@@ -959,10 +997,13 @@
         }
         const list=rank(anchor,index,point,offsets,prefix,s.smart);
         const candidates=anchor.paper&&!top.tiltPoint?
-          Precision.rank(list,byId,index,point,this.model,descriptor.direction,descriptor.scatter,pose,offsets,s.smart,top.predicted,descriptor.outline):list;
+          Precision.rank(list,byId,index,point,this.model,descriptor.direction,descriptor.scatter,pose,offsets,s.smart,top.predicted,descriptor.outline,context):list;
         mark(index,signal);
         const id=candidates[0]?.id,uid=++this.counter;
         if(!id){rejected.push('outside');log('outside',{uid,index,t:instant});return;}
+        if(top.bridge!=null&&(id.length!==1||candidates[0].d>.38||candidates[0].prob<.50)){
+          log('unstable',{uid,index,t:instant,id});return;
+        }
         if(Impact.special(top,id,point,candidates[0].d)){
           log('sweep',{uid,index,t:instant,id});return;
         }
@@ -974,14 +1015,20 @@
         if(top.burst&&(!mic&&candidates[0].d>.41||id.length!==1)){
           log('unstable',{uid,index,t:instant,id});return;
         }
-        const record={id,uid,index,t:instant,signalTime:top.flow?.t??signal.t,contactTime:top.flow?.t??contact.t,point,anchor,pose,candidates,method:pick.method,
+        const record={id,uid,index,t:instant,signalTime:top.flow?.t??top.bridge??signal.t,contactTime:top.flow?.t??top.bridge??contact.t,point,anchor,pose,candidates,method:pick.method,
           source:mic?'sound':fallback?'visual-fallback':'visual',...descriptor,personal:top.personal,predicted:top.predicted,
           normal:signal.normal,parallel:signal.plane,verticalTravel:top.verticalTravel,
           ...(top.flow?{rebounded:top.flow.rebound}:{}),
           alternative:all[1]?{index:all[1].index,strength:all[1].strength}:null,phase:signal.turn||this.fingers[index].phase,
           strength:top.strength,pTap:top.pTap||0,margin:candidates.length>1?candidates[1].cost-candidates[0].cost:1};
+        if(adaptive&&top.moment&&(top.flow||Number.isFinite(signal.reach))){
+          const m=top.moment;
+          if(m.optical)record.peakTime=m.t;
+          record.timing={dt:Math.round(m.dt),peakAge:Math.round(t-(top.bridge??m.t)),quality:Math.round(100*m.trust),
+            score:Math.round((top.confidence??.5)*100),shift:Math.round(m.shift*1000)};
+        }
         this.focus=null;
-        this.recent.push(top.flow?.t??signal.t);if(this.recent.length>10)this.recent.shift();
+        this.recent.push(top.flow?.t??top.bridge??signal.t);if(this.recent.length>10)this.recent.shift();
         if(mic&&top.flow?.rebound&&top.flow.quality>=.68&&top.strength>.40&&!all[1])
           this.sync.pair(top.flow.t,when-this.sync.offset);
         else if(mic&&!top.flow&&top.strength>=.26&&Strike.isDescent(this.history[index],signal)&&!top.uncertain)
@@ -1014,7 +1061,11 @@
           if(!Precision.confident(candidates,s.guard/100)&&
              (boundaryCheck(anchor,point,index,candidates,offsets,s.guard/100)||
              (candidates[1]&&candidates[0].d>candidates[1].d&&candidates[0].prob<.70&&anchor.paper))){
-            if(!earlier){record.bottom=hit;this.queue.push(record,true,t);log('pending',record);}
+            if(!earlier){
+              if(context)record.fieldContext={arc:context.arc,risk:context.risk,print:context.print};
+              if(adaptive&&!top.tiltPoint&&this.clock.dt>=60)record.window=this.clock.window(record.signalTime,t);
+              record.bottom=hit;this.queue.push(record,true,t);log('pending',record);
+            }
             return;
           }
         }
@@ -1157,7 +1208,7 @@
   }
   const trialCode=id=>id==='Space'?' ':id.length===1?id:'◆';
   function archive(settings,offsets){
-    const data={v:410,settings:{},offsets:{}};
+    const data={v:500,settings:{},offsets:{}};
     for(const [k,v] of Object.entries(senseDefaults)){
       const raw=k==='mode'?Math.round(settings?.[k]):settings?.[k];
       const limits={pitch:[70,135],mode:[0,3],padStrength:[40,150],guard:[0,16],sensitivity:[-5,5],lag:[-100,100]};

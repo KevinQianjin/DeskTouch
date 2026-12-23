@@ -53,6 +53,20 @@ export class Services extends Assessment{
   get spotValid(){
     return this.panel==='spot'&&window.DeskSpot.remains(this,this.spot)
   }
+  confirmLocal(id){
+    const d=this.spot
+    if(!this.spotValid||this.remote||d.sent||!this.options.smart||!d.data.keys.some(k=>k.key===id))return
+    if(this.box&&(this.box.value!==this.ed.text||this.box.selectionStart!==this.ed.start||this.box.selectionEnd!==this.ed.end))return
+    const stroke=d.stroke
+    if(!d.pending&&id!==stroke.id&&!this.ed.correct(id))return
+    const learned=this.teachChoice(stroke,id)
+    this.open('');this.resetWords();this.crops.last=null
+    if(d.pending){this.edge=null;this.press(id)}
+    else this.sync()
+    this.lastKey={id,detail:'本机确认'}
+    this.history(K.label(id),learned?'已手动标注落点':'仅确认输入')
+    this.mark(learned?'已学习 '+K.label(id)+' · 保存后下次使用':'已确认输入 · 偏移过大或机位变化，未学习')
+  }
   askSpot(){
     const d=this.spot
     if(!this.spotValid||!this.files||!this.cloudReady||this.remote||d.sent||d.includeImage&&!d.url)return

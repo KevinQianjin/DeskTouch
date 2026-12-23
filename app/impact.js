@@ -15,7 +15,7 @@
       &&(s.palmShift||0)<.24&&s.plane<.29;
   }
   function assess(hit,series,index,sensitivity=0){
-    const s=hit.signal,k=series.indexOf(s),p=series[k-1],n=series[k+1];
+    const s=hit.moment?.reliable?hit.moment.signal:hit.signal,k=series.indexOf(hit.signal),p=series[k-1],n=series[k+1];
     if(!p||!Number.isFinite(s.reach)||!Number.isFinite(s.clearance))return null;
     const flow=hit.flow;
     const energy=s.localEnergy||0,rival=s.otherPeak||0;
@@ -25,7 +25,7 @@
     const projection=p.point.y-s.point.y;
     const nearBottom=projection>.32&&Math.abs(s.point.x-p.point.x)<.34&&normal>.080;
     const movingAway=projection<-.16&&normal<.09;
-    const stopped=!!n&&(n.normal<.032||n.tipDepth<s.tipDepth-.084||n.z<s.z-.036);
+    const stopped=hit.moment?.reliable?hit.moment.stopped:!!n&&(n.normal<.032||n.tipDepth<s.tipDepth-.084||n.z<s.z-.036);
     const decisive=normal>.18&&normal>travel*.62&&energy>.19;
     const sparse=!!(hit.sparse||hit.personalPulse);
     const extension=limit((s.reach-.30)/.45);

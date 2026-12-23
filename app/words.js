@@ -112,7 +112,34 @@
   // Optional, non-committing candidates while typing. Try one suspect
   // tap plus one independently observed neighbour. No phrase prompts,
   // user text persistence, sentence rewriting, or network calls here.
-  function live(taps,mode='english',prefix='',suffix=''){
+  // Bounded word search. Keep the literal path and allow two supported
+  // changes at most. Multi-edit proposals are always manual.
+  function beam(taps,weak=[]){
+    if(taps.length<3||taps.length>16)return [];
+    let paths=[{text:'',cost:0,edits:0}];
+    for(const [i,t] of taps.entries()){
+      const next=new Map();
+      const push=(text,cost,edits)=>{
+        if(edits>2||cost>4.7)return;
+        if(!next.has(text)||cost<next.get(text).cost)next.set(text,{text,cost,edits});
+      };
+      const alt=(t.candidates||[]).slice(0,3).filter(c=>/^[a-z]$/.test(c.id)&&c.id!==t.rawId&&c.prob>=.11);
+      const missing=new Set();
+      for(const w of weak.slice(-16))for(const c of (w.candidates||[]).slice(0,2)){
+        if(/^[a-z]$/.test(c.id)&&c.prob>=.23&&between(taps,[w],i,c.id))missing.add(c.id);
+      }
+      for(const a of paths){
+        push(a.text+t.rawId,a.cost,a.edits);
+        if(a.edits===2)continue;
+        for(const c of alt)push(a.text+c.id,a.cost-Math.log(Math.min(.85,c.prob)),a.edits+1);
+        for(const id of missing)push(a.text+id+t.rawId,a.cost+1.15,a.edits+1);
+        if(i&&t.t>taps[i-1].t&&t.t-taps[i-1].t<180&&t.strength<.38)push(a.text,a.cost+1.44,a.edits+1);
+      }
+      paths=[...next.values()].sort((a,b)=>a.cost-b.cost).slice(0,48);
+    }
+    return paths.filter(a=>a.edits);
+  }
+  function live(taps,mode='english',prefix='',suffix='',weak=[]){
     if(!ready||!['english','pinyin'].includes(mode)||!Array.isArray(taps)||taps.length<3||taps.length>16)return [];
     const raw=taps.map(t=>t.rawId).join('');
     const py=mode==='pinyin';
@@ -124,6 +151,7 @@
       const score=signal+(py?(pinyin.has(word)?.20:0):.105*Math.log(Math.max(1,dict.get(word))/1e5));
       scores.set(word,Math.max(scores.get(word)??-Infinity,score));
     };
+    for(const a of beam(taps,weak))add(a.text,1.58-.34*a.cost);
     const uncertain=[];
     for(const [i,t] of taps.entries()){
       const close=Math.min(t.t-taps[i-1]?.t||Infinity,taps[i+1]?.t-t.t||Infinity);
@@ -169,6 +197,11 @@
       const score=why.score+.145*Math.log(Math.max(50,freq)/1e5);
       results.push({word,...why,score,count:freq});
     }
+    if(!dict.has(raw))for(const p of beam(taps,weak)){
+      if(!dict.has(p.text)||p.edits!==2||results.some(v=>v.word===p.text))continue;
+      const count=dict.get(p.text);
+      results.push({word:p.text,op:'beam',real:false,score:1.4-.33*p.cost+.105*Math.log(count/1e5),count});
+    }
     results.sort((a,b)=>b.score-a.score||b.count-a.count);
     const best=results[0];if(!best)return own;
     // Even a plausible dictionary completion without sensor evidence is
@@ -205,5 +238,5 @@
       !Number.isInteger(result)||result<0||result>=safe.length)return null;
     return [safe[result],...safe.filter((_,i)=>i!==result)];
   }
-  return {load,lookup,live,decode,tap,compose,plainContext,pinyinWord,rerank,get ready(){return ready;}};
+  return {load,lookup,beam,live,decode,tap,compose,plainContext,pinyinWord,rerank,get ready(){return ready;}};
 });

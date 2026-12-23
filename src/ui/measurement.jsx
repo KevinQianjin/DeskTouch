@@ -97,8 +97,8 @@ function Results({s,q}){
  const learns=['train','ten','pair','probe'].includes(q.kind)
  const allow=!learns&&q.kind!=='idle'&&q.mode==='paper'
  const rows=q.physical?[['实体原始',a],['实体最终',r.final]]:
-   [['2.1 原始',r.old],['4.1 原始',a],...(r.control?[[r.control.enabled?'开过滤':'关过滤',r.control.raw]]:[]),['4.1 文字',r.final],...(r.variant?[[variantName[q.variant],r.variant]]:[]),...(r.temporal?[['时序对照',r.temporal]]:[]),...(r.pressure?[['指腹复核',r.pressure.raw]]:[])]
- const label={lifting:'抬手',carried:'跟随动作',sliding:'滑过',uncertain:'动作不确定',sweep:'功能键掠过',echo:'同一次敲击','move':'移手','waiting':'未就绪','silent':'缺少动作','similar':'多指接近','outside':'界外','unstable':'未落稳','merged':'合并','lost':'追踪丢失','boundary':'边界待选','weak':'轻微动作'}
+   [['2.1 原始',r.old],[q.options.settings.contactClock?'5.0 原始':'4.1 基线',a],...(r.control?[[r.control.enabled?'5.0 对照':'4.1 对照',r.control.raw]]:[]),['最终文字',r.final],...(r.variant?[[variantName[q.variant],r.variant]]:[]),...(r.temporal?[['时序对照',r.temporal]]:[]),...(r.pressure?[['指腹复核',r.pressure.raw]]:[])]
+ const label={unsettled:'弱跟随',lifting:'抬手',carried:'跟随动作',sliding:'滑过',uncertain:'动作不确定',sweep:'功能键掠过',echo:'同一次敲击','move':'移手','waiting':'未就绪','silent':'缺少动作','similar':'多指接近','outside':'界外','unstable':'未落稳','merged':'合并','lost':'追踪丢失','boundary':'边界待选','weak':'轻微动作'}
  const reasons=Object.entries(r.counts).filter(([key])=>label[key]).map(([key,n])=>label[key]+' '+n)
  const top=A.common(a.confusions),miss=A.common(a.missing),track=r.tracking
  const next=(q.line+1)%q.lineCount
@@ -110,7 +110,8 @@ function Results({s,q}){
     <table className="score3" id="scores"><thead><tr><th>同一轮</th><th>错键</th><th>漏键</th><th>多打</th><th>错误率</th></tr></thead>
      <tbody>{rows.map(([name,d])=><tr key={name}><th>{name}</th><td>{d.wrong}</td><td>{d.missed}</td><td>{d.extra}</td><td>{fmt(d.cer)}</td></tr>)}</tbody>
     </table>
-    {r.control&&<div className="scoreNote" id="filterScore">按对 {a.ok}/{a.n} · 同一批画面{r.control.enabled?'开启':'关闭'}过滤后 {r.control.raw.ok}/{a.n}</div>}
+    {r.control&&<div className="scoreNote" id="filterScore">按对 {a.ok}/{a.n} · 同一批画面 {r.control.enabled?'5.0':'4.1'} 对照  {r.control.raw.ok}/{a.n}</div>}
+    {r.reviews&&<div className="scoreNote">光流定时 {r.reviews.optical} · 慢帧复核 {r.reviews.inspected}/{r.reviews.queued} · 确认 {r.reviews.resolved}{q.options.settings.ink?' · 字形证据 '+r.reviews.ink:''}</div>}
     <div className="scoreNote">{q.physical?'手动修正 '+q.manual+' 次':'邻键 '+a.near+' · 前三命中 '+a.top3+'/'+a.n+' · 待选 '+q.blocked}　{Math.round(r.final.cpm||0)} 正确字符/分</div>
    </>}
    {r.probe&&<p className="fineprint">每个字母只敲一次。按时段计分，移手时不应出字。</p>}

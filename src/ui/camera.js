@@ -7,7 +7,7 @@ import {draw,plot} from './render'
 import {activationAllowed,lensStatus} from './tilt-state.mjs'
 const K=window.DeskKeys,T=window.DeskTilt,P=window.DeskPads,M=window.DeskMesh
 const now=()=>performance.now()
-const fileKey='desktouch-layout-410'
+const fileKey='desktouch-layout-500'
 const defaults=['f','j','e','i','r','u','v','m']
 const title=id=>K.label(id)
 const noInternal=d=>d.kind==='videoinput'&&d.deviceId&&d.label&&!/integrated|built[ -]?in|infrared|\bIR\b|virtual|内置|内建|內建|紅外|红外|虛擬|虚拟/i.test(d.label)
@@ -67,7 +67,7 @@ export class Studio extends Services {
       if(e.data.startsWith('log:')){
         if(e.data.startsWith('log:saved:')){
           const name=e.data.slice('log:saved:'.length)
-          this.logNotice='已保存关节日志：DeskTouch410\\logs\\'+name
+          this.logNotice='已保存关节日志：DeskTouch500\\logs\\'+name
           if(this.trial)this.trial.savedLog=name
         }else if(e.data==='log:failed'){
           this.logNotice='关节日志保存失败，请检查本机目录权限'
@@ -111,7 +111,7 @@ export class Studio extends Services {
       }else if(e.data.startsWith('profile:data:')){
         try{
           const data=JSON.parse(e.data.slice(13))
-          if(![200,300,400,410].includes(data.v)||!data.settings||!data.offsets)throw Error()
+          if(![200,300,400,410,500].includes(data.v)||!data.settings||!data.offsets)throw Error()
           const clean=K.archive(data.settings,data.offsets)
           this.lens=T.clean(data.lens);this.useLens=data.compensate!==false
           this.savedLens=this.lens;this.savedEnabled=this.useLens;this.profileError=!!data.lens&&!this.lens
@@ -125,7 +125,7 @@ export class Studio extends Services {
           this.offsets=this.options.paper?paper:clean.offsets;this.otherOffsets=this.options.paper?clean.offsets:paper
           this.engine.configure(this.options,this.offsets);this.trial?.older?.configure(this.options,this.offsets)
           this.saved=true;this.storage=data.padModel&&!this.padModel?'指腹配置无效，已恢复通用估计':this.profileError?'补偿文件无效，请重新训练':this.lens?'已载入 F/G 补偿和个人键位':'已载入个人键位'
-          if(data.v<410){this.dirty=true;this.saved=false;this.storage='已读取 '+(data.v===400?'4.0':data.v===300?'3.0':'2.1')+' 的个人配置 · 保存时将单独写入 4.1'}
+          if(data.v<500){this.dirty=true;this.saved=false;this.storage='已读取 '+(data.v===410?'4.1':data.v===400?'4.0':data.v===300?'3.0':'2.1')+' 的个人配置 · 保存时将单独写入 5.0'}
         }catch{this.profileError=true;this.storage='校准文件不可用，请重新保存'}
       }else if(e.data==='profile:stored'){
         const w=this.writing
@@ -180,7 +180,7 @@ export class Studio extends Services {
   message(action,data=''){
     try{
       if(this.files){this.files.postMessage('profile:'+action+data);return}
-      const saved=localStorage.getItem(fileKey)||(!localStorage.getItem(fileKey+'-skip')&&localStorage.getItem('desktouch-layout-200'))
+      const saved=localStorage.getItem(fileKey)||(!localStorage.getItem(fileKey+'-skip')&&[410,400,300,200].map(v=>localStorage.getItem('desktouch-layout-'+v)).find(Boolean))
       const v120=localStorage.getItem('desktouch-layout-120')
       const v110=v120||localStorage.getItem('desktouch-layout-110')
       const v100=v110||localStorage.getItem('desktouch-layout-100')
@@ -417,6 +417,13 @@ export class Studio extends Services {
       packet.matchPreview=!this.hidden
       packet.keyPitch=this.options.smart&&this.options.outline!==false&&this.options.pads&&packet.paper&&!packet.gpuActive&&
         !this.panel&&!this.course&&!this.training&&!this.paused&&a.board===this.paperLock.board?a.board?.pitch:0
+      if(this.options.ink&&this.options.pads&&this.options.contactClock&&this.options.smart&&packet.paper&&a.board&&
+        !packet.gpuActive&&!this.paused&&!this.panel&&!this.course&&!this.training&&a.board===this.paperLock.board){
+        packet.ink=K.keys.filter(k=>k.id.length===1).map(k=>{
+          const b=a.board,p=b.image(k.x,k.y),y=p.y*b.aspect
+          return {id:k.id,pitch:b.pitch,x:b.flipX?1-p.x:p.x,y:b.flipY?1-y:y}
+        })
+      }
       packet.pressure=this.pressure.observing&&a.board===this.paperLock.board?this.pressure.session:0
       a.busy=true;a.worker.postMessage(packet,[packet.bitmap])
     }
@@ -474,7 +481,8 @@ export class Studio extends Services {
   accept(raw,t,tags,packet={}){
     const paper=this.options.paper,aspect=this.video.videoWidth/this.video.videoHeight
     const old=this.paperLock.board
-    const fixed=paper?this.paperLock.tick(tags,t,aspect):undefined
+    const fixed=paper?this.paperLock.tick(tags,t,aspect,this.options.contactClock&&!raw.length&&!this.paused&&
+      !this.trial&&!this.training&&!this.course&&!this.panel&&!this.engine.queue.items.length):undefined
     if(paper&&tags)this.paperMarks=tags
     if(paper&&old!==fixed){this.motion?.reset();this.lastContact=null;this.pressure.clear();this.crops.clear();this.stopOutput();this.resetWords();this.edge=null;this.unheard=null;this.feedback='';this.flash=null;this.audio.clear();this.preview=null}
     const round5=v=>v
@@ -494,7 +502,7 @@ export class Studio extends Services {
         points:h.points.map(p=>[round5(p.x),round5(p.y),round5(p.z||0)]),
         world:h.world?h.world.map(p=>[round5(p.x),round5(p.y),round5(p.z||0)]):undefined,
         clipped:h.clipped?h.clipped.slice():undefined,
-        score:h.score,gpu:!!h.gpu,side:h.side,shadow:h.shadow,depth:h.depth,pads:h.pads,energy:h.energy,outline:h.outline
+        score:h.score,gpu:!!h.gpu,side:h.side,shadow:h.shadow,depth:h.depth,pads:h.pads,energy:h.energy,outline:h.outline,print:h.print
       }))
     }:null
     const mic=this.meter=this.audio.read()

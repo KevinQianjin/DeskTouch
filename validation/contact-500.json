@@ -1,0 +1,888 @@
+{
+  "synthetic": true,
+  "windowMs": 80,
+  "rows": [
+    {
+      "group": "ordinary",
+      "rate": 10,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 143,
+            "wrong": 0,
+            "near": 0,
+            "missed": 61,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 141,
+            "right": 141,
+            "sameFinger": 141,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 63,
+            "extra": 2
+          },
+          "f1": 0.8127,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 141,
+            "p50": 42.08,
+            "p95": 71
+          },
+          "lagMs": {
+            "n": 141,
+            "p50": 141.18,
+            "p95": 170.72
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 155,
+            "wrong": 0,
+            "near": 0,
+            "missed": 49,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 153,
+            "right": 153,
+            "sameFinger": 153,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 51,
+            "extra": 2
+          },
+          "f1": 0.8524,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 153,
+            "p50": 32.71,
+            "p95": 62.92
+          },
+          "lagMs": {
+            "n": 153,
+            "p50": 132.62,
+            "p95": 164.02
+          }
+        }
+      ]
+    },
+    {
+      "group": "fast",
+      "rate": 10,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 141,
+            "wrong": 0,
+            "near": 0,
+            "missed": 63,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 138,
+            "right": 136,
+            "sameFinger": 137,
+            "substitutions": 2,
+            "otherFinger": 1,
+            "missed": 66,
+            "extra": 3
+          },
+          "f1": 0.8,
+          "keyGivenMatch": 0.9855,
+          "errorMs": {
+            "n": 138,
+            "p50": 35.78,
+            "p95": 68.51
+          },
+          "lagMs": {
+            "n": 138,
+            "p50": 134.76,
+            "p95": 168.76
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 154,
+            "wrong": 0,
+            "near": 0,
+            "missed": 50,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 152,
+            "right": 152,
+            "sameFinger": 152,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 52,
+            "extra": 2
+          },
+          "f1": 0.8492,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 152,
+            "p50": 23.4,
+            "p95": 60.24
+          },
+          "lagMs": {
+            "n": 152,
+            "p50": 124.34,
+            "p95": 160.83
+          }
+        }
+      ]
+    },
+    {
+      "group": "seams",
+      "rate": 10,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 188,
+            "ok": 127,
+            "wrong": 0,
+            "near": 0,
+            "missed": 61,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 123,
+            "right": 123,
+            "sameFinger": 123,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 65,
+            "extra": 4
+          },
+          "f1": 0.781,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 123,
+            "p50": 42.45,
+            "p95": 71.02
+          },
+          "lagMs": {
+            "n": 123,
+            "p50": 142.48,
+            "p95": 170.44
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 188,
+            "ok": 131,
+            "wrong": 0,
+            "near": 0,
+            "missed": 57,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 128,
+            "right": 128,
+            "sameFinger": 128,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 60,
+            "extra": 3
+          },
+          "f1": 0.8025,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 128,
+            "p50": 37.65,
+            "p95": 69.53
+          },
+          "lagMs": {
+            "n": 128,
+            "p50": 138.47,
+            "p95": 169.8
+          }
+        }
+      ]
+    },
+    {
+      "group": "hover",
+      "rate": 10,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      ]
+    },
+    {
+      "group": "ordinary",
+      "rate": 20,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 196,
+            "wrong": 0,
+            "near": 0,
+            "missed": 8,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 196,
+            "right": 196,
+            "sameFinger": 196,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 8,
+            "extra": 0
+          },
+          "f1": 0.98,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 196,
+            "p50": 12.99,
+            "p95": 38.16
+          },
+          "lagMs": {
+            "n": 196,
+            "p50": 63.69,
+            "p95": 88.76
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 196,
+            "wrong": 0,
+            "near": 0,
+            "missed": 8,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 196,
+            "right": 196,
+            "sameFinger": 196,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 8,
+            "extra": 0
+          },
+          "f1": 0.98,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 196,
+            "p50": 12.99,
+            "p95": 38.16
+          },
+          "lagMs": {
+            "n": 196,
+            "p50": 63.69,
+            "p95": 88.76
+          }
+        }
+      ]
+    },
+    {
+      "group": "fast",
+      "rate": 20,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 195,
+            "wrong": 0,
+            "near": 0,
+            "missed": 9,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 195,
+            "right": 195,
+            "sameFinger": 195,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 9,
+            "extra": 0
+          },
+          "f1": 0.9774,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 195,
+            "p50": 14.26,
+            "p95": 37.71
+          },
+          "lagMs": {
+            "n": 195,
+            "p50": 63.75,
+            "p95": 87.43
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 195,
+            "wrong": 0,
+            "near": 0,
+            "missed": 9,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 195,
+            "right": 195,
+            "sameFinger": 195,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 9,
+            "extra": 0
+          },
+          "f1": 0.9774,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 195,
+            "p50": 14.26,
+            "p95": 37.71
+          },
+          "lagMs": {
+            "n": 195,
+            "p50": 63.75,
+            "p95": 87.43
+          }
+        }
+      ]
+    },
+    {
+      "group": "seams",
+      "rate": 20,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 188,
+            "ok": 181,
+            "wrong": 0,
+            "near": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 181,
+            "right": 181,
+            "sameFinger": 181,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "f1": 0.981,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 181,
+            "p50": 13.44,
+            "p95": 38.18
+          },
+          "lagMs": {
+            "n": 181,
+            "p50": 64.03,
+            "p95": 88.99
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 188,
+            "ok": 181,
+            "wrong": 0,
+            "near": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 181,
+            "right": 181,
+            "sameFinger": 181,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "f1": 0.981,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 181,
+            "p50": 13.44,
+            "p95": 38.18
+          },
+          "lagMs": {
+            "n": 181,
+            "p50": 64.03,
+            "p95": 88.99
+          }
+        }
+      ]
+    },
+    {
+      "group": "hover",
+      "rate": 20,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      ]
+    },
+    {
+      "group": "ordinary",
+      "rate": 30,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 202,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 202,
+            "right": 202,
+            "sameFinger": 202,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "f1": 0.9951,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 202,
+            "p50": 7.42,
+            "p95": 22.1
+          },
+          "lagMs": {
+            "n": 202,
+            "p50": 39.17,
+            "p95": 55.53
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 202,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 202,
+            "right": 202,
+            "sameFinger": 202,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "f1": 0.9951,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 202,
+            "p50": 7.42,
+            "p95": 22.1
+          },
+          "lagMs": {
+            "n": 202,
+            "p50": 39.17,
+            "p95": 55.53
+          }
+        }
+      ]
+    },
+    {
+      "group": "fast",
+      "rate": 30,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 204,
+            "ok": 197,
+            "wrong": 0,
+            "near": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 197,
+            "right": 197,
+            "sameFinger": 197,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "f1": 0.9825,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 197,
+            "p50": 8.82,
+            "p95": 22.2
+          },
+          "lagMs": {
+            "n": 197,
+            "p50": 41.18,
+            "p95": 55.49
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 204,
+            "ok": 197,
+            "wrong": 0,
+            "near": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "time": {
+            "n": 204,
+            "matched": 197,
+            "right": 197,
+            "sameFinger": 197,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 7,
+            "extra": 0
+          },
+          "f1": 0.9825,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 197,
+            "p50": 8.82,
+            "p95": 22.2
+          },
+          "lagMs": {
+            "n": 197,
+            "p50": 41.18,
+            "p95": 55.49
+          }
+        }
+      ]
+    },
+    {
+      "group": "seams",
+      "rate": 30,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 188,
+            "ok": 186,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 186,
+            "right": 186,
+            "sameFinger": 186,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "f1": 0.9947,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 186,
+            "p50": 7.54,
+            "p95": 22.39
+          },
+          "lagMs": {
+            "n": 186,
+            "p50": 39.42,
+            "p95": 55.63
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 188,
+            "ok": 186,
+            "wrong": 0,
+            "near": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "time": {
+            "n": 188,
+            "matched": 186,
+            "right": 186,
+            "sameFinger": 186,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 2,
+            "extra": 0
+          },
+          "f1": 0.9947,
+          "keyGivenMatch": 1,
+          "errorMs": {
+            "n": 186,
+            "p50": 7.54,
+            "p95": 22.39
+          },
+          "lagMs": {
+            "n": 186,
+            "p50": 39.42,
+            "p95": 55.63
+          }
+        }
+      ]
+    },
+    {
+      "group": "hover",
+      "rate": 30,
+      "tracks": [
+        {
+          "contactClock": false,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        },
+        {
+          "contactClock": true,
+          "raw": {
+            "n": 0,
+            "ok": 0,
+            "wrong": 0,
+            "near": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "time": {
+            "n": 0,
+            "matched": 0,
+            "right": 0,
+            "sameFinger": 0,
+            "substitutions": 0,
+            "otherFinger": 0,
+            "missed": 0,
+            "extra": 0
+          },
+          "f1": null,
+          "keyGivenMatch": null,
+          "errorMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "lagMs": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "contactClock": false,
+      "n": 512,
+      "correct": 344,
+      "wrong": 4,
+      "abstain": 164,
+      "near": 4
+    },
+    {
+      "contactClock": true,
+      "n": 512,
+      "correct": 430,
+      "wrong": 0,
+      "abstain": 82,
+      "near": 0
+    }
+  ]
+}

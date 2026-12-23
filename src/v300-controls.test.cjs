@@ -291,3 +291,21 @@ test('V3 stale output grants and mismatched mode are refused',()=>{
   s.serviceNotice('output:bound:raw');assert.equal(s.outState,'off');assert.equal(s.messages.at(-1),'output:stop');
  }
 });
+for(const pending of [true,false])test('V5 explicit local pad label before sending, pending '+pending,()=>{
+ const s=setup(),e=spotStroke(s,pending);
+ if(pending)s.edge.record=s.tagStroke(e);
+ s.previewSpot();s.confirmLocal('p');
+ assert.ok(s.spotValid);assert.equal(s.people.length,0);
+ s.confirmLocal('g');s.confirmLocal('g');
+ assert.equal(s.ed.text,'g');assert.equal(P.count(s.personal(s.live.board)),1);
+ assert.deepEqual(s.messages,['cloud:check']);
+});
+test('V5 a remote response or a stale draft cannot become a local label',()=>{
+ for(const stale of [true,false]){
+   const s=setup();spotStroke(s,false);s.previewSpot();
+   if(stale)s.epoch++;
+   else{s.serviceNotice('cloud:available');s.askSpot();s.serviceNotice('cloud:spot-result:1:1');}
+   s.confirmLocal('g');
+   assert.equal(s.people.length,0);assert.equal(s.ed.text,'f');
+ }
+});

@@ -127,7 +127,7 @@ function report(q){
   const {old,raw,final,counts}=q.report;
   const metric=v=>({expected:v.n,wrong:v.wrong,missed:v.missed,extra:v.extra,near:v.near,
     top3:v.top3,cer:v.cer==null?'—':(v.cer*100).toFixed(2)+'%'});
-  console.table({'V2.1 raw':metric(old),'V4.1 raw':metric(raw),'V4.1 text':{...metric(final),top3:'—'}});
+  console.table({'V2.1 raw':metric(old),'V5.0 raw':metric(raw),'V5.0 text':{...metric(final),top3:'—'}});
   if(Object.keys(q.experimental).length)console.table(Object.fromEntries(Object.entries(q.experimental).map(([k,v])=>[k,metric(v)])));
   console.log('Rejections and decisions',counts,'Top confusions',A.common(raw.confusions));
   if(q.verification.compared)console.log('Replay discrepancies',q.verification);
@@ -141,8 +141,8 @@ if(require.main===module){
   if(!Array.isArray(log.frames)||log.frames.length>3600)throw Error('Invalid trial file');
   console.log(path.basename(file));
   const q=compare(log);report(q);
-  if(log.v===410&&(q.verification.current||q.verification.trace||q.verification.old||q.verification.temporal||q.verification.variant))process.exitCode=2;
-  else if(log.v!==410)console.log('Historical run. Differences from its recorded engine are expected.');
+  if(log.v===500&&(q.verification.current||q.verification.trace||q.verification.old||q.verification.temporal||q.verification.variant))process.exitCode=2;
+  else if(log.v!==500)console.log('Historical run. Differences from its recorded engine are expected.');
  }
 }
 module.exports={compare,report,restore,readHands};

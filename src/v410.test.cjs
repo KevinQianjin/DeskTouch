@@ -6,7 +6,7 @@ W.load(fs.readFileSync(require.resolve('../app/words-en.txt'),'utf8'));
 test('4.1: settings retain a deliberate guard choice, independent of sensitivity',()=>{
  assert.equal(K.archive({sensitivity:5}).settings.contactGuard,true);
  assert.equal(K.archive({contactGuard:false}).settings.contactGuard,false);
- assert.equal(K.archive({},{}).v,410);
+ assert.equal(K.archive({},{}).v,500);
 });
 test('4.1: cropped image, inverse sensor point and outline units round-trip with both flips',()=>{
  const area={x:.16,y:.14,w:.6,h:.66},bytes=new Uint8Array(640*360*4);

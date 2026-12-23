@@ -1,8 +1,8 @@
 # DeskTouch 歷史版本
 
-[最新版 v4.1.0](https://github.com/KevinQianjin/DeskTouch/releases/tag/v4.1.0) · [歷史發行頁](https://github.com/KevinQianjin/DeskTouch/releases/tag/archive-v0.3-v4.0) · [SHA-256 清單](ARCHIVE.sha256)
+[上一版 v4.1.0](https://github.com/KevinQianjin/DeskTouch/releases/tag/v4.1.0) · [歷史發行頁](https://github.com/KevinQianjin/DeskTouch/releases/tag/archive-v0.3-v4.0) · [SHA-256 清單](ARCHIVE.sha256)
 
-共 22 個歷史版本。選擇下表中的 ZIP，完整解壓後執行內附的 DeskTouch.exe。每個 ZIP 同時附有該版原始碼。舊版用於比較與回溯，日常試用建議先下載最新版。紙張、設定及模型支援以各版本附帶的說明為準。
+共 22 個歷史版本。選擇下表中的 ZIP，完整解壓後執行內附的 DeskTouch.exe。每個 ZIP 同時附有該版原始碼。舊版用於比較與回溯。紙張、設定及模型支援以各版本附帶的說明為準。
 
 | 版本 | Windows x64 | 大小 | 備註 |
 | --- | --- | ---: | --- |

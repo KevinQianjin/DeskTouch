@@ -101,8 +101,21 @@
      if(delta>.82)continue;
      const rebound=after<-.055&&-after>along*.18;
      const strength=clip(along*.57+Math.min(.21,-after*.37)+b.energy*.29+b.quality*.11-cross*.55,0,.88);
-     if(!best||strength>best.strength)
-       best={t:b.t,dx:b.x-tip.x,dy:b.y-tip.y,along,cross,after,rebound,strength,energy:b.energy,quality:b.quality};
+     if(!best||strength>best.strength){
+        best={t:b.t,dx:b.x-tip.x,dy:b.y-tip.y,along,cross,after,rebound,strength,energy:b.energy,quality:b.quality};
+        // Unevenly sampled quadratic vertex along the descent axis.
+        // Retain the observed stop for older readers and A/B tests.
+        const left=b.t-a.t,right=c.t-b.t;
+        if(rebound&&Math.min(b.quality,c.quality)>.68&&Math.min(left,right)>=7&&Math.max(left,right)<=68){
+          const inSpeed=((b.x-a.x)*u+(b.y-a.y)*v)/left,outSpeed=after/right;
+          const curve=(inSpeed-outSpeed)/(left+right);
+          if(inSpeed>0&&curve>0){
+            const offset=clip((inSpeed/curve-left)/2,-left*.4,right*.4);
+            const advance=Math.min(.063,curve*offset*offset);
+            best.peak={t:b.t+offset,dx:best.dx+advance*u,dy:best.dy+advance*v};
+          }
+        }
+      }
    }
    return best;
  }

@@ -147,8 +147,9 @@
   }
   class Lock{
     constructor(){this.reset();}
-    reset(){this.board=null;this.batch=[];this.anchor=null;this.count=0;this.last=0;this.reason='scan';}
-    tick(p,t,aspect){
+    reset(){this.fine=[];this.correction=0;this.board=null;this.batch=[];this.anchor=null;this.count=0;this.last=0;this.reason='scan';}
+    tick(p,t,aspect,allowFine=false){
+      if(!allowFine)this.fine=[];
       if(p==null){
         if(this.board&&t-this.last>2100)this.reset();
         return this.board;
@@ -159,6 +160,17 @@
         const drift=difference(p,this.anchor);
         if(drift<Math.max(.006,this.board.pitch*.18)){
           if(count>=2)this.last=t;
+          const scale=this.board.pitch;
+          if(allowFine&&count===4&&drift>.065*scale&&drift<.18*scale){
+            if(this.fine.length&&difference(p,this.fine[0])>.04*scale)this.fine=[];
+            this.fine.push(p);
+            if(this.fine.length>=4){
+              const anchor=p.map((_,i)=>({x:mean(this.fine.map(v=>v[i].x)),y:mean(this.fine.map(v=>v[i].y))}));
+              const board=fit(anchor,aspect);
+              if(board){this.board=board;this.anchor=anchor;this.correction=drift/scale;}
+              this.fine=[];
+            }
+          }else this.fine=[];
           if(t-this.last<=1800){this.reason=count===4?'locked':'partial';return this.board;}
         }
         this.reset();this.count=count;this.reason=drift?'move':'scan';

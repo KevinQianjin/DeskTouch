@@ -154,12 +154,12 @@ export class Assessment {
     this.motion?.reset();this.lastContact=null
     if(!physical&&q.mode==='paper'&&source!=='gpu'&&kind!=='probe'&&kind!=='idle'){
       // Same sensor stream and calibration. The comparison cannot insert text.
-      const contactGuard=!q.options.settings.contactGuard
-      q.control={engine:new K.Engine({...q.options.settings,contactGuard},q.options.offsets),
-        contactGuard,events:[],text:''}
+      const contactClock=!q.options.settings.contactClock
+      q.control={engine:new K.Engine({...q.options.settings,contactClock},q.options.offsets),
+        contactClock,events:[],text:''}
     }
     if(kind==='probe'){q.probe=window.DeskProbe.create(q.started,line);q.target=q.probe.cues.join('')}
-    q.cohort=A.cohort({v:410,camera:this.cameraKey,source,mic:this.mic,pressure:this.pressure?.state==='ready',settings:q.options,
+    q.cohort=A.cohort({v:500,camera:this.cameraKey,source,mic:this.mic,pressure:this.pressure?.state==='ready',settings:q.options,
       lens:this.useLens?this.lens:null,pad:this.padModel,profile:this.personal(board,source)})
     if(!physical&&q.profile&&this.options.smart&&this.options.tcn){
       const model=Timeline.fit(q.profile.temporal)
@@ -252,6 +252,14 @@ export class Assessment {
         q.probe.observed=[]
       }
       q.report=A.describe(q)
+      const reviewed=q.decisions.filter(d=>d.review)
+      if(!q.physical&&q.options.settings.contactClock&&q.mode==='paper'){
+        q.report.reviews={drift:this.paperLock?.correction||0,queued:q.decisions.filter(d=>d.reason==='pending'&&d.wait).length,
+          inspected:reviewed.filter(d=>d.review.seen>0).length,
+          resolved:reviewed.filter(d=>d.review.result==='confirmed').length,
+          optical:q.events.filter(e=>e.timing&&e.peakTime!=null).length,
+          ink:q.events.filter(e=>e.candidates?.[0]?.cover).length}
+      }
       if(timed)q.report.probe=timed.report
       if(!q.physical&&q.mode==='paper'&&this.motion)q.report.motion=this.motion.report(q.events)
       if(q.pressure)q.report.pressure=window.DeskPressure.score(A,q)
@@ -268,7 +276,7 @@ export class Assessment {
       }
       if(q.control){
         if(!q.mixed&&!q.interrupted){
-          q.report.control={enabled:q.control.contactGuard,
+          q.report.control={enabled:q.control.contactClock,
             raw:A.score(q.control.text,q.target,q.control.events,q.elapsed)}
         }
         q.control=null
@@ -291,13 +299,13 @@ export class Assessment {
     for(const [k,v] of Object.entries(this.replayStats))stats[k]=v-(q.initialStats[k]||0)
     const s={actual:q.actual,oldText:q.oldText,final:q.final,report:q.report}
     this.saveTrialLog({
-      v:410,kind:'trial-log',ts:new Date().toISOString(),mode:q.mode,lesson:q.kind,line:q.line,target:q.target,
+      v:500,kind:'trial-log',ts:new Date().toISOString(),mode:q.mode,lesson:q.kind,line:q.line,target:q.target,
       mic:q.mic,aspect:q.aspect,options:q.options.settings,offsets:q.options.offsets,source:q.source,decode:q.decode,
       padModel:window.DeskPads.clean(this.padModel),lens:this.useLens?window.DeskTilt.clean(this.lens):null,
       initialLayout:q.initialLayout,profile:P.clean(q.profile),stats,summary:s,frames:q.frames,
       pressure:q.pressure?{asked:q.pressure.asked,done:q.pressure.done,points:q.pressure.points}:null,
       ...(q.probe?{probe:{start:q.probe.start,slots:q.report.probe.completed,period:window.DeskProbe.period}}:{}),
-      mixed:q.mixed,interrupted:!!q.interrupted,truncated:!!q.truncated,oriented:true,temporal:!!q.timeModel,models:{engine:410,comparison:210,tracker:q.source,personal:3}
+      mixed:q.mixed,interrupted:!!q.interrupted,truncated:!!q.truncated,oriented:true,temporal:!!q.timeModel,models:{engine:500,comparison:210,tracker:q.source,personal:3}
     })
   }
   resetWords(){
@@ -328,7 +336,7 @@ export class Assessment {
       this.wordSuggestions=[];this.lastDecoded=null
       const at=this.wordBuf[0].at,raw=this.wordBuf.map(t=>t.rawId).join('')
       if(ed.text.slice(at,ed.start)+id===raw){
-        const choices=W.live(this.wordBuf,this.inputMode,ed.text.slice(Math.max(0,at-2),at),ed.text.slice(ed.end,ed.end+1))
+        const choices=W.live(this.wordBuf,this.inputMode,ed.text.slice(Math.max(0,at-2),at),ed.text.slice(ed.end,ed.end+1),this.weakTaps)
         if(choices.length)this.liveHint={at,raw,choices,mode:this.inputMode}
       }
       return

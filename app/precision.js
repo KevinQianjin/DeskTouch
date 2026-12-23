@@ -9,6 +9,8 @@
   'use strict';
   const Pulse=typeof module!=='undefined'&&module.exports?require('./pulse.js'):globalThis.DeskPulse;
   const Outline=typeof module!=='undefined'&&module.exports?require('./outline.js'):globalThis.DeskOutline;
+  const Field=typeof module!=='undefined'&&module.exports?require('./pad-field.js'):globalThis.DeskPadField;
+  const Contact=typeof module!=='undefined'&&module.exports?require('./contact-time.js'):globalThis.DeskContact;
   const clip=(x,a,b)=>Math.max(a,Math.min(b,x));
   const round=x=>Math.round(x*1000)/1000;
   const hypot=Math.hypot;
@@ -33,7 +35,7 @@
       v.slice(3).every((n,i)=>Math.abs(n-sig[i+3])<Math.max(.014,.82*sig[2])));
   }
   // Capture positive and negative taps as unordered per-finger reservoirs.
-  // Bin rows are [dx, dy, approachX, approachY]. A broad space only learns y.
+  // Bin rows are [dx, dy, approachX, approachY, optional flexion delta]. A broad space only learns y.
   function empty(board,source='cpu',strength=100){
     return {rev:3,view:view(board),source,strength,bins:{},pos:[],neg:[],temporal:Temporal.clean()};
   }
@@ -60,7 +62,7 @@
     const bins={};let total=0;
     for(const id of Object.keys(data.bins).sort()){
       if(!/^\d:/.test(id)||!keyOK(id.slice(2))||!Array.isArray(data.bins[id]))continue;
-      const samples=data.bins[id].slice(-12).filter(v=>vector(v,4,1.28)&&hypot(v[0],v[1])<=1.05).map(v=>v.map(round));
+      const samples=data.bins[id].slice(-12).filter(v=>(vector(v,4,1.28)||vector(v,5,1.28))&&hypot(v[0],v[1])<=1.05).map(v=>v.map(round));
       if(total+samples.length>480)break;
       if(samples.length){bins[id]=samples;total+=samples.length;}
     }
@@ -68,7 +70,7 @@
     if(!total&&!pins)return null;
     const rows=l=>Array.isArray(l)?l.slice(-160).filter(r=>vector(r,8)&&r.every(n=>n>=0)).map(r=>r.map(round)):[];
     const outline=['cpu','webgl'].includes(data.source)&&data.strength?Outline?.clean(data.outline,bins):null;
-    return {rev:3,view:data.view.slice(),source:data.source,strength:data.strength,bins,...(pins?{pins}:{}),pos:rows(data.pos),neg:rows(data.neg),temporal:Temporal.clean(data.temporal),...(outline?{outline}:{})};
+    return {rev:3,view:data.view.slice(),source:data.source,strength:data.strength,bins,...(data.stops?{stops:Contact.pairs(data.stops)}:{}),...(pins?{pins}:{}),pos:rows(data.pos),neg:rows(data.neg),temporal:Temporal.clean(data.temporal),...(outline?{outline}:{})};
   }
   function count(p){return [...Object.values(p?.bins||{}),...Object.values(p?.pins||{})].reduce((s,b)=>s+b.length,0);}
   function learn(profile,key,event){
@@ -79,7 +81,12 @@
     const bin=profile.bins[event.index+':'+key.id]??=[];
     const a=event.direction||[0,0];
     if(!vector(a,2,1.28))return false;
-    bin.push([dx,dy,...a].map(round));
+    bin.push([dx,dy,...a,...(bounded(event.flex)?[event.flex]:[])].map(round));
+    const row=Contact.pairs([[event.stop,event.challenge]])[0];
+    if(row){
+      (profile.stops??=[]).push(row);
+      if(profile.stops.length>128)profile.stops.shift();
+    }
     if(bin.length>12)bin.shift();
     if(event.outline)Outline?.teach(profile,event.index+':'+key.id,dx,dy,event.outline);
     if(event.sequence)Temporal.add(profile.temporal??=Temporal.clean(),event.sequence,event.competitor,dx,dy);
@@ -141,7 +148,7 @@
         entries[name.slice(2)]={x:clip(c.x,-.68,.68),y:clip(c.y,-.68,.68),n:c.n,pin:true};
       }
     }
-    return {bins,shared,pins,probability:fit(profile.pos,profile.neg),counts:profile.pos.length,outline:Outline?.fit(profile.outline)};
+    return {bins,shared,pins,field:Field.fit(bins,centre),motion:Contact.train(profile.stops),probability:fit(profile.pos,profile.neg),counts:profile.pos.length,outline:Outline?.fit(profile.outline)};
   }
   // Use a local neighbourhood only. Far-away keys, another finger and
   // a deliberate centre on an untrained key retain the previous geometry.
@@ -177,13 +184,15 @@
     }
     return Math.max(.000001,total);
   }
-  function rank(candidates,byId,index,point,model,dir=[0,0],scatter=0,pose=null,offsets={},smart=true,estimate=null,seen=null){
+  function rank(candidates,byId,index,point,model,dir=[0,0],scatter=0,pose=null,offsets={},smart=true,estimate=null,seen=null,ctx=null){
     if(!candidates.length)return [];
-    if(candidates[0].d<=.235||!smart)model=null;
+    if(candidates[0].d<=.235||!smart){model=null;ctx=null;}
+    const field=ctx&&model?.field;
+    const [nx,ny,nr]=ctx?Field.noise(field,index,ctx,dir):[0,0,0];
     const spread=clip(scatter,0,.35),weight=pose?.weight||0;
     const vx=(pose?.cx||0)-point.x,vy=(pose?.cy||0)-point.y,rad=hypot(vx,vy)||1;
-    const xNoise=.245+.12*weight*Math.abs(vx)/rad+spread*.4;
-    const yNoise=.265+.14*weight*Math.abs(vy)/rad+spread*.5;
+    const xNoise=.245+nx+.12*weight*Math.abs(vx)/rad+spread*.4;
+    const yNoise=.265+ny+.14*weight*Math.abs(vy)/rad+spread*.5;
     const stats=model?.shared?.[index];
     const list=candidates.map(c=>{
       const k=byId[c.id],off=offsets[c.id]||{x:0,y:0};
@@ -205,6 +214,13 @@
       }
       if(direct){
         mx+=direct*(clip(loc.x,-.75,.75)-mx);my+=direct*(clip(loc.y,-.73,.73)-my);
+      }
+      const adj=field&&!offsets[c.id]?Field.estimate(field,index,k,byId,dir,ctx.arc):null;
+      if(adj?.local&&!direct){
+        mx+=adj.local.gain*(adj.local.x-mx);my+=adj.local.gain*(adj.local.y-my);
+      }
+      if(adj?.delta){
+        mx=clip(mx+adj.delta.x,-.75,.75);my=clip(my+adj.delta.y,-.73,.73);
       }
       // Optional time-series estimate is an alternative observation of
       // the same bias. Interpolate instead of adding offsets twice.
@@ -228,12 +244,14 @@
       const pinnedHit=pinned&&hypot(ux,uy)<=.36;
       const scale=pinnedHit||direct&&loc.n>=3&&Math.max(loc.sx,loc.sy)<.15?.82:1;
       const sx=xNoise*scale+(loc?Math.min(.08,loc.sx*.25):0),sy=yNoise*scale+(loc?Math.min(.08,loc.sy*.25):0);
-      const rho=clip((reliable?loc.rho:0)+.24*weight*vx*vy/(rad*rad)+.42*clip(scatter,0,.35)*dir[0]*dir[1],-.65,.65);
+      const rho=clip(nr+(reliable?loc.rho:0)+.24*weight*vx*vy/(rad*rad)+.42*clip(scatter,0,.35)*dir[0]*dir[1],-.65,.65);
       const overlap=mass(ux,k.w,sx,uy,sy,rho);
-      const owner=smart&&k.id.length===1&&index===k.finger?.105:0;
-      const learned=!!(pinnedHit||direct&&loc.n>=2&&knn>.32||shared>=.54&&k.id.length===1||model&&estimate?.tap>.84&&k.id.length===1);
-      const ll=Math.log(overlap)+owner+(smart?knn*direct*1.38:0)+(pinnedHit?.34:0);
-      return {...c,ll,ellipse:[sx,sy,rho],d:Math.max(Math.abs(uy),Math.max(0,Math.abs(ux)-(k.w-1)*.5)),learned,correction:{x:mx,y:my},knn,...(pinned?{pin:true}:{}),...(edge?{edge}:{})};
+      const owner=smart&&k.id.length===1?Field.prior(field,index,k):0;
+      const learned=!!(adj?.local?.gain>.38||pinnedHit||direct&&loc.n>=2&&knn>.32||shared>=.54&&k.id.length===1||model&&estimate?.tap>.84&&k.id.length===1);
+      const ink=ctx?.print?.[c.id];
+      const cover=!pinned&&Number.isFinite(ink)&&ink>.45&&ink<=1?ink*.44:0;
+      const ll=Math.log(overlap)+owner+cover+(smart?knn*direct*1.38:0)+(pinnedHit?.34:0);
+      return {...c,ll,...(adj?.delta||adj?.local?{adjustment:adj}:{}),...(cover?{cover}:{}),ellipse:[sx,sy,rho],d:Math.max(Math.abs(uy),Math.max(0,Math.abs(ux)-(k.w-1)*.5)),learned,correction:{x:mx,y:my},knn,...(pinned?{pin:true}:{}),...(edge?{edge}:{})};
     });
     const max=Math.max(...list.map(c=>c.ll));
     const sum=list.reduce((v,c)=>v+Math.exp(c.ll-max),0);
@@ -242,7 +260,7 @@
     const [top,next]=ordered;
     // No untrained finger prior may turn an ambiguous edge into a certain key,
     // and a deliberate centre hit cannot be pulled to a different key.
-    const guided=model&&smart&&top.learned&&top.prob>.46&&
+    const guided=smart&&(model&&top.learned||top.cover>.28&&top.d<.53)&&top.prob>.46&&
       (!next||top.prob-next.prob>.12)&&top.d<=.54&&candidates[0].d>.235;
     // Without personal evidence, keep a clear physical winner. Order the
     // remaining alternatives by integrated mass, including staggered rows.
@@ -253,7 +271,10 @@
   }
   function confident(cs,guard){
     const q=cs[0];
-    if(!q?.learned||!cs[1])return false;
+    if(!cs[1])return false;
+    // An occluded glyph is supporting evidence, never a tap on its own.
+    if(q.cover>.34&&!cs[1].cover&&q.d<.475&&q.prob>=.54+guard*.5&&q.prob-cs[1].prob>.19)return true;
+    if(!q?.learned)return false;
     const lead=q.prob-cs[1].prob;
     if(q.prob>=.72+guard*.6&&q.d<=.39&&lead>.38)return true;
     return q.knn>.37&&q.prob>=.55+guard*.55&&q.d<=.41&&lead>.31;
@@ -282,7 +303,7 @@
       if(!rival||power>rivalPower){rival=fv;rivalPower=power;competing=j;indexAt=q;}
     }
     const next=series[at+1];
-    return {direction,features:f,rival,sequence:Temporal.trace(history,index,idx),
+    return {direction,features:f,stop:Contact.vector(series,idx),challenge:competing==null?null:Contact.vector(history[competing],indexAt),rival,sequence:Temporal.trace(history,index,idx),
       competitor:competing==null?null:Temporal.trace(history,competing,indexAt),scatter:next?hypot(next.point.x-hit.point.x,next.point.y-hit.point.y):.1};
   }
   // A bounded estimate of impact − sound. Only already paired, independent

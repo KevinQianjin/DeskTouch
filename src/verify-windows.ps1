@@ -29,6 +29,7 @@ $page=[IO.File]::ReadAllText($index)
 $backup=Join-Path $path 'saved-v300.json'
 $legacy='{"v":300,"settings":{"guard":5},"offsets":{}}'
 [IO.File]::WriteAllText($backup,$legacy)
+[IO.File]::WriteAllText((Join-Path $path 'saved-v410.json'),'{"v":410,"settings":{"guard":9},"offsets":{}}')
 $fixture=Join-Path $path 'saved-v400.json'
 $old='{"v":400,"settings":{"guard":7},"offsets":{}}'
 [IO.File]::WriteAllText($fixture,$old)

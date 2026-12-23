@@ -109,4 +109,21 @@ for(const {rate,group,results} of shared.rows){
 }
 if(rerun)assert.deepEqual(require('./benchmark-v410.cjs').run(),shared);
 console.log('Checked 9 paired joint-motion controls, 10/20/30 fps.');
+const clock=JSON.parse(read('validation/contact-500.json'));
+assert.equal(clock.rows.length,12);
+assert.equal(clock.edges.length,2);
+for(const r of clock.edges){
+ assert.equal(r.n,512);assert.equal(r.correct+r.wrong+r.abstain,r.n);assert.ok(r.near<=r.wrong);
+}
+for(const {tracks} of clock.rows){
+ assert.deepEqual(tracks.map(t=>t.contactClock),[false,true]);
+ for(const {raw,time} of tracks){
+   assert.equal(time.matched+time.missed,raw.n);
+   assert.equal(time.matched+time.extra,raw.n-raw.missed+raw.extra);
+   assert.equal(time.right+time.substitutions,time.matched);
+   assert.equal(raw.n,raw.ok+raw.wrong+raw.missed);
+ }
+}
+if(rerun)assert.deepEqual(require('./benchmark-v500.cjs').run(),clock);
+console.log('Checked 12 V5 time-matched controls.');
 console.log('PASS. Synthetic data only, no evidence of hardware parity.');

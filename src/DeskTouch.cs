@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 [assembly: System.Reflection.AssemblyTitle("DeskTouch")]
-[assembly: System.Reflection.AssemblyVersion("4.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("5.0.0.0")]
 [assembly: System.Reflection.AssemblyProduct("DeskTouch")]
 
 // Compile with the 64-bit .NET Framework compiler. No local HTTP server.
@@ -38,11 +38,11 @@ sealed partial class DeskTouch : Form
 #if !VERIFY
         if(args.Length==1&&args[0]=="--ime-test"){
             bool first;
-            using(var gate=new System.Threading.Mutex(false,@"Local\DeskTouch410-Hanzi",out first)){
+            using(var gate=new System.Threading.Mutex(false,@"Local\DeskTouch500-Hanzi",out first)){
                 if(first){
-                    string data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch410","ime-scores.json");
+                    string data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch500","ime-scores.json");
                     Application.Run(new ImeTrial(data));
-                }else MessageBox.Show("中文对照已打开，请切换到现有窗口。","DeskTouch 4.1");
+                }else MessageBox.Show("中文对照已打开，请切换到现有窗口。","DeskTouch 5.0");
             }
             return;
         }
@@ -52,7 +52,7 @@ sealed partial class DeskTouch : Form
 
     DeskTouch()
     {
-        Text = "DeskTouch 4.1   ·   纸键盘";
+        Text = "DeskTouch 5.0   ·   纸键盘";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         StartPosition = FormStartPosition.CenterScreen;
         var area = Screen.PrimaryScreen.WorkingArea;
@@ -85,7 +85,7 @@ sealed partial class DeskTouch : Form
             if (!File.Exists(Path.Combine(folder,"index.html")) ||
                 !File.Exists(Path.Combine(folder,"vendor","hand_landmarker.task")))
                 throw new FileNotFoundException("請先解壓整個 DeskTouch 資料夾，並保留 app 子目錄。");
-            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch410","WebView410");
+            string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch500","WebView500");
 #if VERIFY
             data = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "verification-profile");
 #endif
@@ -128,10 +128,11 @@ sealed partial class DeskTouch : Form
             await w.Profile.SetPermissionStateAsync(CoreWebView2PermissionKind.Camera,Origin,CoreWebView2PermissionState.Allow);
 #endif
             // Separate layout and opt-in coordinate logs. Never persist GPU packets.
-            var saved = Path.Combine(Path.GetDirectoryName(data),"layout-v410.json");
+            var saved = Path.Combine(Path.GetDirectoryName(data),"layout-v500.json");
             var logDir = Path.Combine(Path.GetDirectoryName(data),"logs");
             var noImport = Path.Combine(Path.GetDirectoryName(data),"legacy-skip.flag");
 #if VERIFY
+            var v410 = Path.Combine(Path.GetDirectoryName(data),"saved-v410.json");
             var v400 = Path.Combine(Path.GetDirectoryName(data),"saved-v400.json");
             var v300 = Path.Combine(Path.GetDirectoryName(data),"saved-v300.json");
             var v200 = Path.Combine(Path.GetDirectoryName(data),"saved-v200.json");
@@ -143,6 +144,7 @@ sealed partial class DeskTouch : Form
             var v110 = Path.Combine(Path.GetDirectoryName(data), "saved-v110.json");
             var v120 = Path.Combine(Path.GetDirectoryName(data), "saved-v120.json");
 #else
+            var v410 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch410","layout-v410.json");
             var v400 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch400","layout-v400.json");
             var v300 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch300","layout-v300.json");
             var v200 = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"DeskTouch200","layout-v200.json");
@@ -168,7 +170,7 @@ sealed partial class DeskTouch : Form
                     if (String.IsNullOrEmpty(message) || HandleService(message)) return;
                     if (message.StartsWith("log:write:")) {
                         string json = message.Substring("log:write:".Length);
-                        if (!json.StartsWith("{\"v\":410,\"kind\":\"trial-log\",") || json.Length > 33554432) throw new InvalidDataException();
+                        if (!json.StartsWith("{\"v\":500,\"kind\":\"trial-log\",") || json.Length > 33554432) throw new InvalidDataException();
                         Directory.CreateDirectory(logDir);
                         string name = "trial-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff") + ".json";
                         string target = Path.Combine(logDir, name);
@@ -184,13 +186,13 @@ sealed partial class DeskTouch : Form
                         w.PostWebMessageAsString("profile:imported:" + File.ReadAllText(prior));
                     } else if (message == "profile:read") {
                         if (File.Exists(prior)) w.PostWebMessageAsString(legacy120 ? "profile:legacy120" : legacy110 ? "profile:legacy110" : legacy100 ? "profile:legacy100" : legacy92 ? "profile:legacy92" : legacy91 ? "profile:legacy91" : legacy90 ? "profile:legacy90" : "profile:legacy");
-                        string readPath = File.Exists(saved) ? saved : File.Exists(noImport) ? null : File.Exists(v400) ? v400 : File.Exists(v300) ? v300 : v200;
+                        string readPath = File.Exists(saved) ? saved : File.Exists(noImport) ? null : File.Exists(v410) ? v410 : File.Exists(v400) ? v400 : File.Exists(v300) ? v300 : v200;
                         if (!File.Exists(readPath)) { w.PostWebMessageAsString("profile:empty"); return; }
                         if (new FileInfo(readPath).Length > 1048576) throw new InvalidDataException();
                         w.PostWebMessageAsString("profile:data:" + File.ReadAllText(readPath));
                     } else if (message.StartsWith("profile:write:")) {
                         string json = message.Substring("profile:write:".Length);
-                        if (!json.StartsWith("{\"v\":410,") || json.Length > 1048576) throw new InvalidDataException();
+                        if (!json.StartsWith("{\"v\":500,") || json.Length > 1048576) throw new InvalidDataException();
                         string staged = saved + ".tmp";
                         File.WriteAllText(staged,json);
                         if (File.Exists(saved)) File.Replace(staged,saved,null);

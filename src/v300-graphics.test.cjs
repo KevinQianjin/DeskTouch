@@ -7,7 +7,7 @@ const src=fs.readFileSync(require.resolve('../app/tracker.worker.js'),'utf8');
 async function device(failure=''){
  const status=[],models=[];
  const ctx=vm.createContext({URL,
-   importScripts(){},DeskPressure:require('../app/pressure'),postMessage:v=>status.push(v),
+   importScripts(){},DeskInk:require('../app/ink'),DeskPressure:require('../app/pressure'),postMessage:v=>status.push(v),
    self:{location:{href:'https://desktouch.example/tracker.worker.js'}},
    OffscreenCanvas:class{getContext(){return failure==='probe'?null:{getExtension(){return null}}}},
    Vision:{FilesetResolver:{forVisionTasks:async()=>({})}, HandLandmarker:{
